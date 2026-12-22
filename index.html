@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10211e">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="知行检验 Web 体验版：先在条件变化下预测，再锁定、验证、诊断、修复、复测。4 学科 8 个离线迁移任务，打开即用。">
+  <meta property="og:title" content="知行检验 · 看懂，不等于会用。">
+  <meta property="og:description" content="点击开始一次知识迁移检验：预测 → 锁定 → 验证 → 诊断 → 修复 → 复测。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://yeto0620.github.io/zhixing-check/">
+  <meta property="og:image" content="https://yeto0620.github.io/zhixing-check/icons/social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>知行检验 · 看懂，不等于会用</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <header id="topbar" class="topbar"></header>
+    <main id="view" class="view">
+      <div class="loading-state">正在加载离线任务…</div>
+    </main>
+    <nav id="bottom-nav" class="bottom-nav" aria-label="主导航" hidden></nav>
+    <div id="action-bar" class="action-bar" hidden></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+  <noscript>
+    <p style="max-width: 520px; margin: 24px auto; padding: 16px; color: #10211e; background: #fbf8f1; border-radius: 16px;">
+      本页需要 JavaScript 才能显示交互任务。请在浏览器中启用 JavaScript，或安装 Android 版“知行检验”。
+    </p>
+  </noscript>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

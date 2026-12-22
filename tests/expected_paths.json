@@ -1,0 +1,140 @@
+[
+  {
+    "task_id": "offline_physics_friction_primary",
+    "case_id": "physics_friction",
+    "title": "把“光滑”改成“有摩擦”：结论还成立吗？",
+    "prediction_kind": "numeric",
+    "expected_prediction": 1.5699999999999998,
+    "expected_display": "1.57 m/s²",
+    "correct_reasoning_option": "r_fnet_minus",
+    "correct_reasoning_label": "合外力是拉力与摩擦力的矢量和：F_net = F - f，再用 F_net = m a。",
+    "prediction_component_id": "prediction",
+    "prediction_options": null
+  },
+  {
+    "task_id": "offline_physics_friction_retest",
+    "case_id": "physics_friction",
+    "title": "速度向右，加速度也一定向右吗？",
+    "prediction_kind": "single",
+    "expected_prediction": "opt_left",
+    "expected_display": "向左",
+    "correct_reasoning_option": "r_motion_vs_accel",
+    "correct_reasoning_label": "物体向右运动，滑动摩擦向左，合外力向左，所以加速度向左；速度仍向右，物体在减速。",
+    "prediction_component_id": "prediction",
+    "prediction_options": [
+      {
+        "id": "opt_right",
+        "label": "向右",
+        "direction": "right"
+      },
+      {
+        "id": "opt_left",
+        "label": "向左",
+        "direction": "left"
+      },
+      {
+        "id": "opt_none",
+        "label": "为零",
+        "direction": "none"
+      }
+    ]
+  },
+  {
+    "task_id": "offline_math_open_domain_primary",
+    "case_id": "math_open_domain",
+    "title": "只改一个端点：最大值还存在吗？",
+    "prediction_kind": "single",
+    "expected_prediction": "opt_exists",
+    "expected_display": "仍然存在最大值",
+    "correct_reasoning_option": "r_open",
+    "correct_reasoning_label": "开区间端点不属于定义域；如果上确界只在被挖掉的端点逼近，最大值就不存在。",
+    "prediction_component_id": "prediction",
+    "prediction_options": [
+      {
+        "id": "opt_exists",
+        "label": "仍然存在最大值"
+      },
+      {
+        "id": "opt_not_exists",
+        "label": "最大值不再存在"
+      }
+    ]
+  },
+  {
+    "task_id": "offline_math_open_domain_retest",
+    "case_id": "math_open_domain",
+    "title": "参数变了，最大值还在原来的地方吗？",
+    "prediction_kind": "numeric",
+    "expected_prediction": 2,
+    "expected_display": "2",
+    "correct_reasoning_option": "r_compare",
+    "correct_reasoning_label": "闭区间上连续函数的最值只能出现在区间端点或区间内的驻点，需要逐一代入比较。",
+    "prediction_component_id": "prediction",
+    "prediction_options": null
+  },
+  {
+    "task_id": "offline_control_damping_primary",
+    "case_id": "control_damping",
+    "title": "改变阻尼比，超调会怎样变化？",
+    "prediction_kind": "numeric",
+    "expected_prediction": 16.303353482158045,
+    "expected_display": "16.3034 %",
+    "correct_reasoning_option": "r_overshoot_zeta",
+    "correct_reasoning_label": "欠阻尼超调量只由 ζ 决定：ζ 越大超调越小；ωₙ 改变的是峰值时间和衰减速度。",
+    "prediction_component_id": "prediction",
+    "prediction_options": null
+  },
+  {
+    "task_id": "offline_control_damping_retest",
+    "case_id": "control_damping",
+    "title": "去掉阻尼项：响应还会停下来吗？",
+    "prediction_kind": "single",
+    "expected_prediction": "opt_undamped",
+    "expected_display": "无阻尼（持续等幅振荡）",
+    "correct_reasoning_option": "r_undamped",
+    "correct_reasoning_label": "ζ=0 时特征根为 ±jωₙ，位于虚轴上，系统处于临界稳定，单位阶跃响应是持续等幅振荡。",
+    "prediction_component_id": "prediction",
+    "prediction_options": [
+      {
+        "id": "opt_under",
+        "label": "欠阻尼"
+      },
+      {
+        "id": "opt_critical",
+        "label": "临界阻尼"
+      },
+      {
+        "id": "opt_over",
+        "label": "过阻尼"
+      },
+      {
+        "id": "opt_undamped",
+        "label": "无阻尼（持续等幅振荡）"
+      }
+    ]
+  },
+  {
+    "task_id": "offline_economics_price_ceiling_primary",
+    "case_id": "economics_price_ceiling",
+    "title": "价格上限：什么时候才真正起作用？",
+    "prediction_kind": "numeric",
+    "expected_prediction": 40,
+    "expected_display": "40 单位",
+    "correct_reasoning_option": "r_ceiling",
+    "correct_reasoning_label": "先把价格上限与均衡价格比较；只有当上限低于均衡价时才具有约束力，此时 Qd>Qs，出现短缺。",
+    "prediction_component_id": "prediction",
+    "prediction_options": null
+  },
+  {
+    "task_id": "offline_economics_price_ceiling_retest",
+    "case_id": "economics_price_ceiling",
+    "title": "两条曲线同时移动：价格和数量一定同向吗？",
+    "prediction_kind": "numeric",
+    "expected_prediction": 26,
+    "expected_display": "26 元",
+    "correct_reasoning_option": "r_both",
+    "correct_reasoning_label": "两条曲线同时移动时，要分别看需求与供给变化对价格和数量的影响，再合成。数量方向通常较确定，价格取决于移动幅度。",
+    "prediction_component_id": "prediction",
+    "prediction_options": null
+  }
+]

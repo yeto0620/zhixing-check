@@ -1,0 +1,10 @@
+{
+  "name": "zhixing-check-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "知行检验 Web 体验版：离线迁移检验的浏览器版本",
+  "scripts": {
+    "test": "node tests/engine.test.mjs"
+  }
+}

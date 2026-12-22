@@ -1,0 +1,18 @@
+Zhixing Check · Web Experience (知行检验 Web 体验版)
+Copyright 2026 Zhixing Team
+
+This repository is the browser-experience subset of the Zhixing Check project.
+The original project's source code and documentation are provided under the
+Apache License, Version 2.0. See the LICENSE file in the same directory.
+
+The web experience bundles no third-party JavaScript libraries and no web
+fonts; it uses the visitor's system fonts. The Android app, ML Kit OCR, PDFBox
+and the other Android dependencies are distributed separately in the project's
+release source package and are not part of this web repository.
+
+The offline task data in data/offline_pack.json was generated and validated by
+this project's own deterministic checkers. Screenshots, diagrams and icons are
+project-created; the QR code encodes this site's public URL.
+
+The team remains responsible for the final representations, originality
+statements, and third-party compliance.

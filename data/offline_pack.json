@@ -1,0 +1,3664 @@
+{
+  "pack_version": "1.0",
+  "protocol_version": "1.0",
+  "pack_id": "zhixing-offline-v1",
+  "generated_at": "2026-12-22T10:19:55+00:00",
+  "generator": "backend/scripts/build_offline_pack.py",
+  "description": "已真实生成、保存并通过确定性自检的离线演示任务。App 必须明确标注为缓存任务。",
+  "validation": {
+    "cases": 4,
+    "tasks": 8,
+    "deterministic_self_checks_passed": 8,
+    "all_passed": true
+  },
+  "concepts": {
+    "physics.newton_friction": {
+      "subject": "大学物理",
+      "name": "牛顿第二定律与摩擦力",
+      "short_name": "物理",
+      "description": "在水平面上综合处理拉力、摩擦力、合外力、加速度与运动方向的关系。",
+      "conditions": [
+        {
+          "key": "smooth",
+          "label": "光滑水平面",
+          "description": "只有水平拉力，忽略摩擦。"
+        },
+        {
+          "key": "friction",
+          "label": "有摩擦的水平面",
+          "description": "摩擦参与后重新判断合外力。"
+        },
+        {
+          "key": "net_force",
+          "label": "多力与合外力",
+          "description": "合力不等于某一个拉力。"
+        },
+        {
+          "key": "motion_direction",
+          "label": "运动方向与加速度方向",
+          "description": "速度向右时加速度仍可能向左。"
+        },
+        {
+          "key": "boundary",
+          "label": "概念边界与反例",
+          "description": "合外力为零不表示一定静止。"
+        },
+        {
+          "key": "representation",
+          "label": "表达转换",
+          "description": "在文字、受力图与表达式之间转换。"
+        }
+      ],
+      "plan": [
+        "condition_change",
+        "parameter_change",
+        "representation_change",
+        "counterexample",
+        "cross_concept"
+      ]
+    },
+    "math.calculus_extrema": {
+      "subject": "高等数学",
+      "name": "导数、极值与闭区间最值",
+      "short_name": "数学",
+      "description": "比较驻点、端点与定义域条件，判断最值是否存在以及如何取得。",
+      "conditions": [
+        {
+          "key": "closed_interval",
+          "label": "闭区间最值",
+          "description": "比较驻点与两个端点。"
+        },
+        {
+          "key": "open_interval",
+          "label": "定义域边界",
+          "description": "开区间端点可能使最大值不存在。"
+        },
+        {
+          "key": "stationary",
+          "label": "驻点与极值",
+          "description": "f'(x)=0 与极值之间的逻辑关系。"
+        },
+        {
+          "key": "parameter_change",
+          "label": "参数变化",
+          "description": "系数变化如何改变驻点和最值。"
+        },
+        {
+          "key": "representation",
+          "label": "图像与导数符号",
+          "description": "从图像读出单调性与导数符号。"
+        },
+        {
+          "key": "application",
+          "label": "建模应用",
+          "description": "把实际约束转化为函数最值。"
+        }
+      ],
+      "plan": [
+        "condition_change",
+        "parameter_change",
+        "representation_change",
+        "counterexample",
+        "real_scene"
+      ]
+    },
+    "control.second_order_step": {
+      "subject": "自动控制原理",
+      "name": "二阶系统阶跃响应与稳定性",
+      "short_name": "控制",
+      "description": "通过阻尼比和自然频率预测超调、振荡与稳定性，明确模型假设。",
+      "conditions": [
+        {
+          "key": "damping",
+          "label": "阻尼状态",
+          "description": "欠阻尼、临界阻尼与过阻尼的判别。"
+        },
+        {
+          "key": "overshoot",
+          "label": "超调量",
+          "description": "ζ 影响超调，ω_n 影响时间尺度。"
+        },
+        {
+          "key": "stability",
+          "label": "稳定性边界",
+          "description": "ζ=0 的临界振荡与 ζ<0 的不稳定。"
+        },
+        {
+          "key": "tradeoff",
+          "label": "动态指标权衡",
+          "description": "快速性与超调之间的权衡。"
+        },
+        {
+          "key": "representation",
+          "label": "响应曲线识别",
+          "description": "从阶跃响应识别阻尼状态。"
+        },
+        {
+          "key": "application",
+          "label": "工程场景",
+          "description": "将二阶近似用于无人机高度/电机位置控制。"
+        }
+      ],
+      "plan": [
+        "parameter_change",
+        "condition_change",
+        "representation_change",
+        "counterexample",
+        "real_scene"
+      ]
+    },
+    "programming.array_boundaries": {
+      "subject": "计算机编程",
+      "name": "数组、循环与边界条件",
+      "short_name": "编程",
+      "description": "预测边界输入下的代码行为，并在隔离的解释器中修复与验证。",
+      "conditions": [
+        {
+          "key": "loop_boundary",
+          "label": "循环边界",
+          "description": "range 与索引的上下界。"
+        },
+        {
+          "key": "empty_input",
+          "label": "空输入",
+          "description": "长度为 0 或 n=0 的输入。"
+        },
+        {
+          "key": "return_logic",
+          "label": "返回逻辑",
+          "description": "累加器、返回值与早退条件。"
+        },
+        {
+          "key": "trace",
+          "label": "执行轨迹",
+          "description": "根据输入逐步预测输出。"
+        },
+        {
+          "key": "fix",
+          "label": "修复与测试",
+          "description": "修改代码并通过隐藏测试。"
+        }
+      ],
+      "plan": [
+        "parameter_change",
+        "condition_change",
+        "counterexample",
+        "representation_change",
+        "real_scene"
+      ]
+    },
+    "economics.supply_demand": {
+      "subject": "经济学",
+      "name": "供给、需求与市场均衡",
+      "short_name": "经济",
+      "description": "在线性供需模型里区分沿曲线移动与曲线移动，判断价格上限等条件变化。",
+      "conditions": [
+        {
+          "key": "equilibrium",
+          "label": "均衡价格与数量",
+          "description": "联立供需方程求均衡。"
+        },
+        {
+          "key": "curve_shift",
+          "label": "曲线移动",
+          "description": "区分沿曲线移动与整条曲线移动。"
+        },
+        {
+          "key": "price_ceiling",
+          "label": "价格上限",
+          "description": "低于均衡价的上限造成短缺。"
+        },
+        {
+          "key": "elasticity",
+          "label": "弹性与总收益",
+          "description": "涨价不一定增收。"
+        },
+        {
+          "key": "representation",
+          "label": "图表与方程",
+          "description": "在图像、表格与方程间转换。"
+        },
+        {
+          "key": "application",
+          "label": "真实市场",
+          "description": "用简化模型解释租金管制等现象。"
+        }
+      ],
+      "plan": [
+        "parameter_change",
+        "condition_change",
+        "representation_change",
+        "counterexample",
+        "real_scene"
+      ]
+    }
+  },
+  "misconception_labels": {
+    "M_PHYS_FNET_EQ_APPLIED": "合外力等于拉力",
+    "M_PHYS_DIRECTION_EQUALS_ACCEL": "运动方向等于加速度方向",
+    "M_PHYS_FRICTION_BLOCKS_ALL": "有摩擦就一定不动",
+    "M_PHYS_MASS_WEIGHT": "质量等于重力",
+    "M_MATH_DERIV_ZERO_IS_EXTREMUM": "导数为零一定是极值",
+    "M_MATH_ENDPOINTS_IGNORED": "最值只看驻点",
+    "M_MATH_DOMAIN_IRRELEVANT": "定义域不影响最值",
+    "M_MATH_DERIVATIVE_IS_VALUE": "导数就是函数值",
+    "M_CTRL_SMALLER_ZETA_LESS_OVERSHOOT": "阻尼比越小超调越小",
+    "M_CTRL_ZETA_ZERO_STABLE": "无阻尼仍然稳定",
+    "M_CTRL_OMEGA_AFFECTS_OVERSHOOT": "自然频率决定超调量",
+    "M_CTRL_MODEL_ASSUMPTIONS": "忽略二阶模型假设",
+    "M_PROG_OFF_BY_ONE": "循环边界 off-by-one",
+    "M_PROG_EMPTY_UNCHECKED": "忽略空输入",
+    "M_PROG_RETURN_IN_LOOP": "在循环内提前返回",
+    "M_PROG_LIST_MUTATION": "忽略列表被修改",
+    "M_ECON_PRICE_UP_REVENUE_UP": "涨价一定增收",
+    "M_ECON_SHIFT_VS_MOVEMENT": "混淆曲线移动与沿线移动",
+    "M_ECON_CEILING_ALWAYS_BINDS": "价格上限一定低于均衡价",
+    "M_ECON_SHORTAGE_SURPLUS": "混淆短缺与过剩"
+  },
+  "repairs": {
+    "M_PHYS_FNET_EQ_APPLIED": {
+      "title": "合外力不是某一个拉力",
+      "micro_explanation": "先把水平方向所有力列出来并规定正方向，再求矢量和；加速度只由合外力决定。",
+      "key_condition": "F_net = ΣF（带方向），不能把 F_拉 直接当作 F_net。",
+      "contrast": "拉力 10 N、摩擦力 6 N 时，合外力是 4 N，不是 10 N。",
+      "counterexample": "推箱子匀速前进：拉力与摩擦力相互抵消，合外力为 0，加速度也为 0。",
+      "followup_question": "如果再增加一个水平向左的力，合外力和加速度会怎样变化？"
+    },
+    "M_PHYS_DIRECTION_EQUALS_ACCEL": {
+      "title": "速度方向 ≠ 加速度方向",
+      "micro_explanation": "速度描述“此刻往哪走”，加速度描述“速度变化的方向”。两者可以相反，物体就在减速。",
+      "key_condition": "加速度方向由合外力方向决定，而不是由速度方向决定。",
+      "contrast": "向右滑行的滑块撤去拉力后，速度仍向右，但摩擦向左，所以加速度向左。",
+      "counterexample": "上抛物体在最高点速度为零，但重力仍向下，加速度不为零。",
+      "followup_question": "若物体向右运动且加速度向左，它的速率会增大还是减小？"
+    },
+    "M_PHYS_FRICTION_BLOCKS_ALL": {
+      "title": "摩擦不一定让物体静止",
+      "micro_explanation": "静摩擦只能抵消到最大静摩擦 μmg；外力超过上限或物体已经在运动时，摩擦只提供反向加速度。",
+      "key_condition": "先比较外力与 μmg，再决定物体是否仍静止。",
+      "contrast": "拉力 10 N、最大静摩擦 6 N 时，物体会运动，而不是因为“有摩擦”就不动。",
+      "counterexample": "冰壶被推出后，摩擦让它减速，但在停止前它仍在运动。",
+      "followup_question": "如果拉力刚好等于 μmg，物体会怎样？"
+    },
+    "M_PHYS_MASS_WEIGHT": {
+      "title": "质量、重力与支持力不能混用",
+      "micro_explanation": "质量单位是 kg，重力 mg 的单位是 N；水平面上的支持力与重力平衡，摩擦与 μmg 有关。",
+      "key_condition": "先画竖直方向平衡，再回到水平方向列 F_net = ma。",
+      "contrast": "质量 2 kg 与重力约 19.6 N 是两个量，不能互换。",
+      "counterexample": "完全失重时质量不变，但重力可能为零。",
+      "followup_question": "如果支持力变小，摩擦力上限会怎样变化？"
+    },
+    "M_MATH_DERIV_ZERO_IS_EXTREMUM": {
+      "title": "导数为零只是极值的必要条件",
+      "micro_explanation": "驻点还要检查导数在两侧是否变号；f'(x₀)=0 可能是极大、极小，也可能既不是极值。",
+      "key_condition": "驻点 → 检查导数符号变化 → 判断极值。",
+      "contrast": "f(x)=x³ 在 x=0 处 f'(0)=0，但两侧导数都为正，不是极值。",
+      "counterexample": "f(x)=x² 在 x=0 是极小值；同样是 f'(0)=0，结果却不同。",
+      "followup_question": "驻点两侧导数由负变正，对应极大值还是极小值？"
+    },
+    "M_MATH_ENDPOINTS_IGNORED": {
+      "title": "闭区间最值要比较端点和驻点",
+      "micro_explanation": "闭区间上连续函数的最值可能在端点取得，不能只列 f'(x)=0 的点。",
+      "key_condition": "候选点 = 区间内所有驻点 ∪ 两个端点。",
+      "contrast": "单调函数在闭区间上可能最大值只在端点取得，根本没有驻点。",
+      "counterexample": "f(x)=x 在 [0,1] 上最大值为 1，只在 x=1 取得。",
+      "followup_question": "如果区间变成开区间，端点还算是候选点吗？"
+    },
+    "M_MATH_DOMAIN_IRRELEVANT": {
+      "title": "定义域决定最值是否存在",
+      "micro_explanation": "开区间端点不在定义域内；如果最大值只能在被挖掉的端点逼近，那么最大值不存在。",
+      "key_condition": "先看定义域，再讨论最值；上确界不等于取得的最大值。",
+      "contrast": "x² 在 [0,2] 上最大值 4 存在；在 [0,2) 上 4 取不到，最大值不存在。",
+      "counterexample": "函数在开区间上可以无限接近某个值，却永远达不到。",
+      "followup_question": "把开区间改成半闭区间，结论会恢复吗？"
+    },
+    "M_MATH_DERIVATIVE_IS_VALUE": {
+      "title": "导数描述变化率，不是函数值",
+      "micro_explanation": "f'(x) 是切线斜率；f(x) 是图像高度。驻点看斜率是否为零，不是看函数值大小。",
+      "key_condition": "f'(x)=0 表示切线水平，不表示函数值为零。",
+      "contrast": "f(x)=x²+1 在 x=0 的导数为 0，函数值却为 1。",
+      "counterexample": "图形的最高点附近切线斜率为 0，但高度不为 0。",
+      "followup_question": "图像上哪一类点的切线斜率一定为 0？"
+    },
+    "M_CTRL_SMALLER_ZETA_LESS_OVERSHOOT": {
+      "title": "阻尼比越小，超调越大",
+      "micro_explanation": "在 0<ζ<1 范围内，ζ 越小，系统振荡越强，超调量越大；ζ≥1 时才没有超调。",
+      "key_condition": "超调百分比由 ζ 决定：Mp = exp(-πζ/√(1-ζ²)) × 100%。",
+      "contrast": "ζ=0.1 的超调明显大于 ζ=0.5，而不是更小。",
+      "counterexample": "ζ=0 时系统等幅振荡，超调达到 100%。",
+      "followup_question": "如果 ζ 从 0.4 增加到 0.8，超调量和响应速度分别怎样变化？"
+    },
+    "M_CTRL_ZETA_ZERO_STABLE": {
+      "title": "ζ=0 是临界稳定，不是渐近稳定",
+      "micro_explanation": "ζ=0 时特征根是 ±jωₙ，单位阶跃响应持续等幅振荡，不会衰减到稳态。",
+      "key_condition": "稳定性要先看闭环极点是否都在左半平面；ζ>0 才渐近稳定。",
+      "contrast": "ζ=0.2 的振荡会衰减；ζ=0 的振荡不会衰减。",
+      "counterexample": "无阻尼摆会一直摆下去，而不是停在某个角度。",
+      "followup_question": "ζ 变成负数时，响应的振幅会怎样？"
+    },
+    "M_CTRL_OMEGA_AFFECTS_OVERSHOOT": {
+      "title": "ωₙ 主要改变时间尺度",
+      "micro_explanation": "标准二阶系统中，超调百分比只由 ζ 决定；ωₙ 决定响应快慢与振荡频率。",
+      "key_condition": "Mp 与 ωₙ 无关；峰值时间、调节时间随 ωₙ 变化。",
+      "contrast": "ζ=0.5 时，ωₙ 从 2 倍增加到 4 倍，超调百分比不变，但响应更快。",
+      "counterexample": "两条曲线的超调可以相同，但振荡频率不同。",
+      "followup_question": "在不改变超调的前提下，怎样让系统响应更快？"
+    },
+    "M_CTRL_MODEL_ASSUMPTIONS": {
+      "title": "二阶公式建立在模型假设上",
+      "micro_explanation": "标准二阶结论忽略了延迟、饱和、采样和未建模动态；工程情况必须检查这些假设。",
+      "key_condition": "先核对模型假设，再使用标准二阶指标。",
+      "contrast": "带明显执行器饱和的真实系统可能出现极限环，不能直接套二阶超调公式。",
+      "counterexample": "模型中没有延迟，不代表真实执行器没有延迟。",
+      "followup_question": "如果系统有 0.2 秒纯延迟，标准二阶结论还可以直接使用吗？"
+    },
+    "M_PROG_OFF_BY_ONE": {
+      "title": "循环边界要刚好覆盖目标区间",
+      "micro_explanation": "range(n) 覆盖 0 到 n-1。若目标是前 n 项，上界应为 n；上界写成 n+1 或多写 min 都可能多取或少取。",
+      "key_condition": "把循环区间、下标范围和目标任务逐项对齐；特别检查 n=0 与 n=len(nums)。",
+      "contrast": "range(2) 是 [0,1]，range(3) 是 [0,1,2]。",
+      "counterexample": "n=4、长度=4 时，range(len(nums)-1) 只遍历前三项。",
+      "followup_question": "如果 n 可以小于数组长度，循环边界应该怎么写才覆盖前 n 项？"
+    },
+    "M_PROG_EMPTY_UNCHECKED": {
+      "title": "空输入是必须验证的边界",
+      "micro_explanation": "空列表不能访问 nums[0]，n=0 时应直接返回单位元（如 0 或空结果）。",
+      "key_condition": "在循环与下标访问之前处理边界条件。",
+      "contrast": "空列表的长度为 0，不是“肯定有第一项”。",
+      "counterexample": "求最大值的函数若先读 nums[0]，空列表会直接抛 IndexError。",
+      "followup_question": "哪些函数在空输入下必须返回 0，哪些应返回 None？"
+    },
+    "M_PROG_RETURN_IN_LOOP": {
+      "title": "返回值放置的位置会改变语义",
+      "micro_explanation": "return 写在循环里会让函数只处理第一项；应先在循环中累积，再循环结束后返回。",
+      "key_condition": "确认 return 是否在循环外。",
+      "contrast": "循环内 return 只给出一个中间结果，而不是所有输入的结果。",
+      "counterexample": "求和函数在第一项后 return，会忽略剩余元素。",
+      "followup_question": "如果只想找第一个满足条件的元素，return 放在哪里合适？"
+    },
+    "M_PROG_LIST_MUTATION": {
+      "title": "函数是否修改了调用者的列表",
+      "micro_explanation": "对列表使用 append 或赋值下标会修改原列表；如题目要求不修改输入，应创建副本或新列表。",
+      "key_condition": "先读题目的副作用要求，再决定是否在副本上操作。",
+      "contrast": "返回一个新列表与原地修改传入列表，对外部行为不同。",
+      "counterexample": "排序函数若原地排序，调用者传入的列表也会被改变。",
+      "followup_question": "如何在不改变原列表的前提下构造新列表？"
+    },
+    "M_ECON_PRICE_UP_REVENUE_UP": {
+      "title": "涨价不等于增收",
+      "micro_explanation": "总收益 R=P×Q。涨价会减少需求量；需求富有弹性时，数量下降幅度更大，总收益反而下降。",
+      "key_condition": "先判断需求价格弹性，再判断价格与总收益的关系。",
+      "contrast": "Qd=100-2P：P=20 时 R=1200，P=40 时 R=800。",
+      "counterexample": "同一需求曲线在 P=30 时降价到 25，总收益反而增加。",
+      "followup_question": "在线性需求曲线中，总收益在哪个价格点最大？"
+    },
+    "M_ECON_SHIFT_VS_MOVEMENT": {
+      "title": "区分“整条曲线移动”与“沿曲线移动”",
+      "micro_explanation": "价格变化引起的是沿需求曲线移动（需求量变化）；收入、偏好、技术等变化才会使整条曲线移动。",
+      "key_condition": "问：变化的是商品自身价格，还是价格以外的条件？",
+      "contrast": "“价格下降导致需求量增加”是沿曲线移动；“收入上升导致需求增加”是需求曲线右移。",
+      "counterexample": "供给增加时，在同一价格下供给量增加，整条供给曲线右移。",
+      "followup_question": "收入下降会使需求曲线移动，还是使经营点沿曲线移动？"
+    },
+    "M_ECON_CEILING_ALWAYS_BINDS": {
+      "title": "价格上限只有低于均衡价才会产生约束力",
+      "micro_explanation": "上限高于均衡价格时，市场可以按均衡价交易，限价没有实际效果。",
+      "key_condition": "先比较 P_ceiling 与 P*，再判断是否短缺。",
+      "contrast": "均衡价 25 元时，上限 40 元不限制交易；上限 15 元才会造成短缺。",
+      "counterexample": "一个“最高 100 元”的限价对 25 元的均衡市场完全没有约束。",
+      "followup_question": "价格下限在什么条件下才会产生实际影响？"
+    },
+    "M_ECON_SHORTAGE_SURPLUS": {
+      "title": "短缺与过剩别弄反",
+      "micro_explanation": "低于均衡价时，价格低使需求量增加、供给量减少，Qd>Qs，是短缺；高于均衡价则 Qs>Qd，是过剩。",
+      "key_condition": "在限价处分别计算 Qd 和 Qs，再比较大小。",
+      "contrast": "Qd > Qs 称为短缺，Qs > Qd 称为过剩。",
+      "counterexample": "租金上限低于均衡租金时，租客想租的数量多于房东愿意出租的数量。",
+      "followup_question": "使价格高于均衡价的价格下限会导致短缺还是过剩？"
+    }
+  },
+  "generic_repairs": {
+    "physics": {
+      "title": "把条件写完整，再列方程",
+      "micro_explanation": "先画受力图，区分合外力与某一个力；把方向、单位和初始状态写清楚。",
+      "key_condition": "每个力都要有对象、方向与大小；F_net = m a 只对惯性系中的质点成立。",
+      "contrast": "拉力、摩擦力和速度方向不是同一个量。",
+      "counterexample": "没有摩擦时物体不一定一直加速；有摩擦时物体也不一定立刻静止。",
+      "followup_question": "如果条件再变一次，你会先检查哪一个假设？"
+    },
+    "math": {
+      "title": "先找候选点，再比较",
+      "micro_explanation": "求导找区间内驻点，把驻点与闭区间的端点一起代入比较；遇到开区间先检查边界是否可取。",
+      "key_condition": "最值的候选点集合取决于定义域，而不仅是 f'(x)=0。",
+      "contrast": "驻点不一定是极值点；极值点也不一定是最大值点。",
+      "counterexample": "单调函数在闭区间上可以在端点取最大，没有驻点。",
+      "followup_question": "如果区间端点从闭改为开，你的候选点集合会少哪一个？"
+    },
+    "control": {
+      "title": "先看模型，再看参数",
+      "micro_explanation": "确认是标准二阶系统后，先用 ζ 判断阻尼状态，再考虑 ωₙ 对时间尺度的影响。",
+      "key_condition": "ζ 决定超调百分比；ωₙ 决定响应快慢；ζ=0 是临界稳定。",
+      "contrast": "不同阻尼状态下，参数变化的直觉不同。",
+      "counterexample": "ζ 很大时系统没有超调，但响应可能更慢。",
+      "followup_question": "如果同时改变 ζ 与 ωₙ，你怎样判断哪个指标变化更明显？"
+    },
+    "programming": {
+      "title": "用边界样例驱动修复",
+      "micro_explanation": "先写出空输入、n=0、n=len(nums) 三类边界，再检查循环范围和比较符。",
+      "key_condition": "循环边界与问题要求必须逐项对应；不要只看一个普通样例。",
+      "contrast": "普通样例通过不代表边界输入正确。",
+      "counterexample": "一个只在 n=len(nums) 时少算最后一项的循环，会在普通测试中隐藏很久。",
+      "followup_question": "你会为这个函数补上哪三个最小测试？"
+    },
+    "economics": {
+      "title": "先把“变化源”分类",
+      "micro_explanation": "自身价格变化沿曲线移动；其他条件变化使曲线整体移动。先判断是哪一种，再联立求均衡。",
+      "key_condition": "均衡条件 Qd=Qs；比较价格上限与均衡价格时再判断是否有约束力。",
+      "contrast": "短缺是 Qd>Qs，过剩是 Qs>Qd。",
+      "counterexample": "需求右移和供给右移都会提高均衡数量，但价格方向可能不同。",
+      "followup_question": "如果需求增加而供给也增加，均衡数量一定增加吗？"
+    }
+  },
+  "cases": [
+    {
+      "case_id": "physics_friction",
+      "concept_id": "physics.newton_friction",
+      "subject": "大学物理",
+      "title": "把“光滑”改成“有摩擦”",
+      "description": "从熟悉的加速度题出发，检验摩擦、合外力与加速度方向。",
+      "knowledge": {
+        "knowledge_id": "offline_kn_physics_friction",
+        "title": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+        "subject": "大学物理",
+        "concept_id": "physics.newton_friction",
+        "concept_name": "牛顿第二定律与摩擦力",
+        "source_type": "text",
+        "raw_text": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+        "original_problem": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+        "known_conditions": [
+          "质量 m=2 kg",
+          "水平外力 F=10 N",
+          "光滑水平面，忽略摩擦"
+        ],
+        "target_conclusion": "加速度",
+        "core_concepts": [
+          "牛顿第二定律与摩擦力"
+        ],
+        "scope_conditions": [
+          "来源原文已由系统自动切分；请确认下方适用条件与隐含假设。",
+          "当前来源题设未给出摩擦，系统按光滑水平面处理。"
+        ],
+        "implicit_assumptions": [
+          "研究水平面上的单个质点或可视为质点的刚体。",
+          "静摩擦因数与动摩擦因数均取题目给出的 μ，g 取 9.8 m/s²。",
+          "方向以水平向右为正；只有题目明确写出的力参与计算。"
+        ],
+        "likely_misconceptions": [
+          {
+            "id": "M_PHYS_FNET_EQ_APPLIED",
+            "label": "合外力等于拉力",
+            "description": "忽略反方向力或摩擦力对合外力的影响。"
+          },
+          {
+            "id": "M_PHYS_DIRECTION_EQUALS_ACCEL",
+            "label": "运动方向等于加速度方向",
+            "description": "速度向右就认为加速度也向右。"
+          },
+          {
+            "id": "M_PHYS_FRICTION_BLOCKS_ALL",
+            "label": "有摩擦就一定不动",
+            "description": "忽略静摩擦只能抵消到最大静摩擦。"
+          },
+          {
+            "id": "M_PHYS_MASS_WEIGHT",
+            "label": "质量等于重力",
+            "description": "把 kg 与 N 混用。"
+          }
+        ],
+        "variables": {
+          "mass": 2.0,
+          "applied_force": 10.0,
+          "mu": 0.0,
+          "initial_velocity": 0.0,
+          "opposing_force": 0.0,
+          "duration": 1.0
+        },
+        "confidence": "high",
+        "extraction_source": "rule",
+        "extraction_notes": "规则解析完成；数值来自原文",
+        "supported": true,
+        "created_at": "2026-12-22T10:19:55+00:00"
+      },
+      "primary_task_id": "offline_physics_friction_primary",
+      "retest_task_id": "offline_physics_friction_retest",
+      "primary_type": "condition_change",
+      "retest_type": "cross_concept"
+    },
+    {
+      "case_id": "math_open_domain",
+      "concept_id": "math.calculus_extrema",
+      "subject": "高等数学",
+      "title": "只改一个括号：最大值还存在吗？",
+      "description": "把闭区间右端点改成开区间，检验定义域条件与最值存在性。",
+      "knowledge": {
+        "knowledge_id": "offline_kn_math_open_domain",
+        "title": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+        "subject": "高等数学",
+        "concept_id": "math.calculus_extrema",
+        "concept_name": "导数、极值与闭区间最值",
+        "source_type": "text",
+        "raw_text": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+        "original_problem": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+        "known_conditions": [
+          "函数 f(x)=x^3 - 3x",
+          "讨论区间 [-2, 2]"
+        ],
+        "target_conclusion": "",
+        "core_concepts": [
+          "导数、极值与闭区间最值"
+        ],
+        "scope_conditions": [
+          "来源原文已由系统自动切分；请确认下方适用条件与隐含假设。",
+          "当前按闭区间最值处理；是否改为开区间由后续条件变化挑战检验。"
+        ],
+        "implicit_assumptions": [
+          "本题中的函数为三次及以下实系数多项式。",
+          "默认在闭区间上讨论；若题目把端点改为开区间，会在条件中明确写出。",
+          "极值指局部极值，最值指给定定义域上的全局最大/最小值。"
+        ],
+        "likely_misconceptions": [
+          {
+            "id": "M_MATH_DERIV_ZERO_IS_EXTREMUM",
+            "label": "导数为零一定是极值",
+            "description": "忽略导数为零只是极值的必要不充分条件。"
+          },
+          {
+            "id": "M_MATH_ENDPOINTS_IGNORED",
+            "label": "最值只看驻点",
+            "description": "忘记比较闭区间端点。"
+          },
+          {
+            "id": "M_MATH_DOMAIN_IRRELEVANT",
+            "label": "定义域不影响最值",
+            "description": "忽略开闭区间会改变最值是否存在。"
+          },
+          {
+            "id": "M_MATH_DERIVATIVE_IS_VALUE",
+            "label": "导数就是函数值",
+            "description": "混淆导数与函数值。"
+          }
+        ],
+        "variables": {
+          "a3": 1.0,
+          "a2": 0.0,
+          "a1": -3.0,
+          "a0": 0.0,
+          "xmin": -2.0,
+          "xmax": 2.0
+        },
+        "confidence": "high",
+        "extraction_source": "rule",
+        "extraction_notes": "规则解析完成；数值来自原文",
+        "supported": true,
+        "created_at": "2026-12-22T10:19:55+00:00"
+      },
+      "primary_task_id": "offline_math_open_domain_primary",
+      "retest_task_id": "offline_math_open_domain_retest",
+      "primary_type": "condition_change",
+      "retest_type": "parameter_change"
+    },
+    {
+      "case_id": "control_damping",
+      "concept_id": "control.second_order_step",
+      "subject": "自动控制原理",
+      "title": "阻尼比变化，超调会怎样？",
+      "description": "调节阻尼比，预测超调；再把阻尼项拿走，观察临界稳定。",
+      "knowledge": {
+        "knowledge_id": "offline_kn_control_damping",
+        "title": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+        "subject": "自动控制原理",
+        "concept_id": "control.second_order_step",
+        "concept_name": "二阶系统阶跃响应与稳定性",
+        "source_type": "text",
+        "raw_text": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+        "original_problem": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+        "known_conditions": [
+          "阻尼比 ζ=0.5",
+          "自然频率 ω_n=2 rad/s"
+        ],
+        "target_conclusion": "超调量",
+        "core_concepts": [
+          "二阶系统阶跃响应与稳定性"
+        ],
+        "scope_conditions": [
+          "来源原文已由系统自动切分；请确认下方适用条件与隐含假设。",
+          "采用标准二阶系统模型；实际系统的延迟、饱和与未建模动态不在本模型内。"
+        ],
+        "implicit_assumptions": [
+          "被控对象近似为单位反馈标准二阶系统，忽略采样、延迟、饱和与未建模动态。",
+          "阶跃输入为单位阶跃，初始条件为零。",
+          "超调量按百分比计算；ζ≥1 时无超调。"
+        ],
+        "likely_misconceptions": [
+          {
+            "id": "M_CTRL_SMALLER_ZETA_LESS_OVERSHOOT",
+            "label": "阻尼比越小超调越小",
+            "description": "在欠阻尼范围内实际是 ζ 越小超调越大。"
+          },
+          {
+            "id": "M_CTRL_ZETA_ZERO_STABLE",
+            "label": "无阻尼仍然稳定",
+            "description": "ζ=0 时系统处于临界稳定，会持续等幅振荡。"
+          },
+          {
+            "id": "M_CTRL_OMEGA_AFFECTS_OVERSHOOT",
+            "label": "自然频率决定超调量",
+            "description": "ζ 决定超调，ω_n 主要影响时间尺度。"
+          },
+          {
+            "id": "M_CTRL_MODEL_ASSUMPTIONS",
+            "label": "忽略二阶模型假设",
+            "description": "把标准二阶结论无条件套用到带延迟、饱和的实际系统。"
+          }
+        ],
+        "variables": {
+          "zeta": 0.5,
+          "omega_n": 2.0
+        },
+        "confidence": "high",
+        "extraction_source": "rule",
+        "extraction_notes": "规则解析完成；数值来自原文",
+        "supported": true,
+        "created_at": "2026-12-22T10:19:55+00:00"
+      },
+      "primary_task_id": "offline_control_damping_primary",
+      "retest_task_id": "offline_control_damping_retest",
+      "primary_type": "parameter_change",
+      "retest_type": "condition_change"
+    },
+    {
+      "case_id": "economics_price_ceiling",
+      "concept_id": "economics.supply_demand",
+      "subject": "经济学",
+      "title": "价格上限：什么时候真正起作用？",
+      "description": "从线性均衡切换到限价与同时移动，检验曲线移动与短缺。",
+      "knowledge": {
+        "knowledge_id": "offline_kn_economics_price_ceiling",
+        "title": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+        "subject": "经济学",
+        "concept_id": "economics.supply_demand",
+        "concept_name": "供给、需求与市场均衡",
+        "source_type": "text",
+        "raw_text": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+        "original_problem": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+        "known_conditions": [
+          "需求 Qd=120-2P",
+          "供给 Qs=20+2P"
+        ],
+        "target_conclusion": "函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格",
+        "core_concepts": [
+          "供给、需求与市场均衡"
+        ],
+        "scope_conditions": [
+          "来源原文已由系统自动切分；请确认下方适用条件与隐含假设。",
+          "采用线性供需模型；模型用于概念训练，不构成对真实市场的预测。"
+        ],
+        "implicit_assumptions": [
+          "供给与需求均为线性函数，市场无税收、无外部性、无交易成本。",
+          "需求曲线向下倾斜、供给曲线向上倾斜；Qd、Qs 均表示数量。",
+          "价格上限只在低于均衡价格时产生实际约束；模型用于概念训练，不用于预测真实市场。"
+        ],
+        "likely_misconceptions": [
+          {
+            "id": "M_ECON_PRICE_UP_REVENUE_UP",
+            "label": "涨价一定增收",
+            "description": "忽略需求价格弹性。"
+          },
+          {
+            "id": "M_ECON_SHIFT_VS_MOVEMENT",
+            "label": "混淆曲线移动与沿线移动",
+            "description": "把需求量的变化当成需求曲线移动。"
+          },
+          {
+            "id": "M_ECON_CEILING_ALWAYS_BINDS",
+            "label": "价格上限一定低于均衡价",
+            "description": "价格上限以上时对市场没有约束。"
+          },
+          {
+            "id": "M_ECON_SHORTAGE_SURPLUS",
+            "label": "混淆短缺与过剩",
+            "description": "把需求量大于供给量称为过剩。"
+          }
+        ],
+        "variables": {
+          "demand_intercept": 120.0,
+          "demand_slope": 2.0,
+          "supply_intercept": 20.0,
+          "supply_slope": 2.0,
+          "demand_shift": 0.0,
+          "supply_shift": 0.0,
+          "price_ceiling": 0.0
+        },
+        "confidence": "high",
+        "extraction_source": "rule",
+        "extraction_notes": "规则解析完成；数值来自原文",
+        "supported": true,
+        "created_at": "2026-12-22T10:19:55+00:00"
+      },
+      "primary_task_id": "offline_economics_price_ceiling_primary",
+      "retest_task_id": "offline_economics_price_ceiling_retest",
+      "primary_type": "condition_change",
+      "retest_type": "cross_concept"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "offline_physics_friction_primary",
+      "case_id": "physics_friction",
+      "kind": "primary",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_physics_friction_primary",
+        "knowledge_id": "offline_kn_physics_friction",
+        "concept_id": "physics.newton_friction",
+        "concept_name": "牛顿第二定律与摩擦力",
+        "subject": "大学物理",
+        "challenge_type": "condition_change",
+        "challenge_label": "适用条件变化",
+        "title": "把“光滑”改成“有摩擦”：结论还成立吗？",
+        "learning_objective": "在条件变化后重新求合外力，理解摩擦力对 F_net = ma 的影响。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_physics_friction",
+          "title": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "original_problem": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "raw_text_excerpt": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "研究水平面上的单个质点或可视为质点的刚体。",
+          "静摩擦因数与动摩擦因数均取题目给出的 μ，g 取 9.8 m/s²。",
+          "方向以水平向右为正；只有题目明确写出的力参与计算。"
+        ],
+        "changed_conditions": [
+          "接触面由光滑/原有摩擦条件改为动摩擦因数 μ=0.35。"
+        ],
+        "unchanged_conditions": [
+          "拉力仍水平向右。",
+          "物体初始静止或由参数面板给出初速度。"
+        ],
+        "condition_key": "friction",
+        "condition_label": "有摩擦的水平面",
+        "scenario": "把最熟悉的条件改掉一点，看看结论是否仍成立。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原题：质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+                "变化：不再忽略摩擦，给定动摩擦因数 μ=0.35。",
+                "问题：物体仍从静止开始。请先预测加速度，再锁定预测并查看受力图。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "f = μ m g（滑动摩擦）",
+              "caption": "这里按静摩擦=动摩擦=μ 计算；只有可能运动的方向才使用它。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "mass",
+                  "label": "质量",
+                  "min": 0.5,
+                  "max": 10.0,
+                  "step": 0.1,
+                  "unit": "kg",
+                  "default": 2.0
+                },
+                {
+                  "key": "applied_force",
+                  "label": "水平向右拉力",
+                  "min": 0.0,
+                  "max": 60.0,
+                  "step": 0.5,
+                  "unit": "N",
+                  "default": 10.0
+                },
+                {
+                  "key": "mu",
+                  "label": "动摩擦因数",
+                  "min": 0.0,
+                  "max": 0.9,
+                  "step": 0.05,
+                  "unit": "",
+                  "default": 0.35
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "numeric_input",
+            "title": "你的预测",
+            "subtitle": null,
+            "props": {
+              "label": "预测加入摩擦后的加速度大小",
+              "unit": "m/s²",
+              "hint": "",
+              "placeholder": "输入数值"
+            },
+            "bindings": {},
+            "events": [
+              "predict",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "force_scene",
+            "type": "force_diagram",
+            "title": "动态受力图",
+            "subtitle": "箭头长度按当前参数计算；绿色为合外力方向。",
+            "props": {
+              "show_velocity": false,
+              "show_net": false,
+              "show_friction": true,
+              "caption": "水平面 · 滑块",
+              "slope": "horizontal"
+            },
+            "bindings": {
+              "mass": "mass",
+              "applied_force": "applied_force",
+              "opposing_force": "opposing_force",
+              "friction_force": "friction_force",
+              "net_force": "net_force",
+              "initial_velocity": "initial_velocity"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "motion",
+            "type": "motion_animation",
+            "title": "运动回放",
+            "subtitle": "验证前后均可观察；预测后才显示运动结果。",
+            "props": {
+              "duration": 1.0,
+              "show_position": true
+            },
+            "bindings": {
+              "acceleration": "acceleration",
+              "initial_velocity": "initial_velocity",
+              "friction_force": "friction_force"
+            },
+            "events": [
+              "play"
+            ],
+            "editable": false,
+            "visibility": "after_verify"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_fnet_minus",
+                  "label": "合外力是拉力与摩擦力的矢量和：F_net = F - f，再用 F_net = m a。"
+                },
+                {
+                  "id": "r_fnet_f",
+                  "label": "合外力仍然等于拉力，摩擦力只影响运动速度。"
+                },
+                {
+                  "id": "r_friction_stops",
+                  "label": "出现摩擦力后，物体一定会静止不动。"
+                },
+                {
+                  "id": "r_mg",
+                  "label": "摩擦力等于 mg，而不是 μmg。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "mass": {
+            "type": "control",
+            "path": "controls.mass",
+            "solver": null,
+            "note": null
+          },
+          "applied_force": {
+            "type": "control",
+            "path": "controls.applied_force",
+            "solver": null,
+            "note": null
+          },
+          "opposing_force": {
+            "type": "control",
+            "path": "controls.opposing_force",
+            "solver": null,
+            "note": null
+          },
+          "mu": {
+            "type": "control",
+            "path": "controls.mu",
+            "solver": null,
+            "note": null
+          },
+          "initial_velocity": {
+            "type": "control",
+            "path": "controls.initial_velocity",
+            "solver": null,
+            "note": null
+          },
+          "duration": {
+            "type": "control",
+            "path": "controls.duration",
+            "solver": null,
+            "note": null
+          },
+          "friction_force": {
+            "type": "derived",
+            "path": "derived.friction_force",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "net_force": {
+            "type": "derived",
+            "path": "derived.net_force",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "acceleration": {
+            "type": "derived",
+            "path": "derived.acceleration",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "direction": {
+            "type": "derived",
+            "path": "derived.direction",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "mass": 2.0,
+          "applied_force": 10.0,
+          "mu": 0.35,
+          "initial_velocity": 0.0,
+          "opposing_force": 0.0,
+          "duration": 1.0
+        },
+        "control_ranges": {
+          "mass": [
+            0.5,
+            10.0
+          ],
+          "applied_force": [
+            0.0,
+            60.0
+          ],
+          "mu": [
+            0.0,
+            0.9
+          ],
+          "initial_velocity": [
+            0.0,
+            10.0
+          ],
+          "opposing_force": [
+            0.0,
+            50.0
+          ],
+          "duration": [
+            0.2,
+            5.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "加入摩擦后，物体的加速度大小是多少？",
+          "value_type": "numeric",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "physics",
+          "checker_id": "physics.horizontal_dynamics",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.15
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "cross_concept",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "physics",
+        "checker_id": "physics.horizontal_dynamics",
+        "challenge_type": "condition_change",
+        "condition_key": "friction",
+        "prediction": {
+          "kind": "numeric",
+          "metric": "acceleration",
+          "tolerance": 0.15,
+          "unit": "m/s²",
+          "display": "加速度大小"
+        },
+        "reasoning": {
+          "correct_option": "r_fnet_minus",
+          "misconception_map": {
+            "r_fnet_f": "M_PHYS_FNET_EQ_APPLIED",
+            "r_friction_stops": "M_PHYS_FRICTION_BLOCKS_ALL",
+            "r_mg": "M_PHYS_MASS_WEIGHT"
+          }
+        },
+        "tolerance": 0.15,
+        "control_ranges": {
+          "mass": [
+            0.5,
+            10.0
+          ],
+          "applied_force": [
+            0.0,
+            60.0
+          ],
+          "mu": [
+            0.0,
+            0.9
+          ],
+          "initial_velocity": [
+            0.0,
+            10.0
+          ],
+          "opposing_force": [
+            0.0,
+            50.0
+          ],
+          "duration": [
+            0.2,
+            5.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_physics_friction",
+        "variant": "friction_accel"
+      },
+      "validated": true,
+      "next_task_id": "offline_physics_friction_retest"
+    },
+    {
+      "task_id": "offline_physics_friction_retest",
+      "case_id": "physics_friction",
+      "kind": "retest",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_physics_friction_retest",
+        "knowledge_id": "offline_kn_physics_friction",
+        "concept_id": "physics.newton_friction",
+        "concept_name": "牛顿第二定律与摩擦力",
+        "subject": "大学物理",
+        "challenge_type": "cross_concept",
+        "challenge_label": "多知识关联",
+        "title": "速度向右，加速度也一定向右吗？",
+        "learning_objective": "把牛顿第二定律、摩擦力与运动状态联系起来，区分速度方向与加速度方向。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_physics_friction",
+          "title": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "original_problem": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "raw_text_excerpt": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "研究水平面上的单个质点或可视为质点的刚体。",
+          "静摩擦因数与动摩擦因数均取题目给出的 μ，g 取 9.8 m/s²。",
+          "方向以水平向右为正；只有题目明确写出的力参与计算。"
+        ],
+        "changed_conditions": [
+          "撤去拉力；物体已有向右初速度，只受摩擦与支持力/重力。"
+        ],
+        "unchanged_conditions": [
+          "水平面、摩擦模型与质量仍然有效；忽略空气阻力。"
+        ],
+        "condition_key": "motion_direction",
+        "condition_label": "运动方向与加速度方向",
+        "scenario": "撤去拉力之后，物体并不会“遵循惯性一直向右加速”。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "情境变化：滑块原本以一定初速度向右运动。现在撤去水平拉力，只保留水平面的摩擦。",
+                "注意：物体此刻仍在向右运动，但“运动方向”和“加速度方向”是两个问题。",
+                "先预测加速度方向；锁定后查看受力图与运动回放，再说明你的依据。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "f = μ m g",
+              "caption": "滑动摩擦与相对运动方向相反；加速度由合外力决定。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "mass",
+                  "label": "质量",
+                  "min": 0.5,
+                  "max": 10.0,
+                  "step": 0.1,
+                  "unit": "kg",
+                  "default": 2.0
+                },
+                {
+                  "key": "mu",
+                  "label": "动摩擦因数",
+                  "min": 0.0,
+                  "max": 0.8,
+                  "step": 0.05,
+                  "unit": "",
+                  "default": 0.25
+                },
+                {
+                  "key": "initial_velocity",
+                  "label": "初速度（向右）",
+                  "min": 0.5,
+                  "max": 10.0,
+                  "step": 0.5,
+                  "unit": "m/s",
+                  "default": 1.0
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "direction_picker",
+            "title": "加速度方向",
+            "subtitle": "物体仍在向右运动。",
+            "props": {
+              "options": [
+                {
+                  "id": "opt_right",
+                  "label": "向右",
+                  "direction": "right"
+                },
+                {
+                  "id": "opt_left",
+                  "label": "向左",
+                  "direction": "left"
+                },
+                {
+                  "id": "opt_none",
+                  "label": "为零",
+                  "direction": "none"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "force_scene",
+            "type": "force_diagram",
+            "title": "动态受力图",
+            "subtitle": "箭头长度按当前参数计算；绿色为合外力方向。",
+            "props": {
+              "show_velocity": true,
+              "show_net": false,
+              "show_friction": true,
+              "caption": "水平面 · 滑块",
+              "slope": "horizontal"
+            },
+            "bindings": {
+              "mass": "mass",
+              "applied_force": "applied_force",
+              "opposing_force": "opposing_force",
+              "friction_force": "friction_force",
+              "net_force": "net_force",
+              "initial_velocity": "initial_velocity"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "motion",
+            "type": "motion_animation",
+            "title": "运动回放",
+            "subtitle": "验证前后均可观察；预测后才显示运动结果。",
+            "props": {
+              "duration": 1.0,
+              "show_position": true
+            },
+            "bindings": {
+              "acceleration": "acceleration",
+              "initial_velocity": "initial_velocity",
+              "friction_force": "friction_force"
+            },
+            "events": [
+              "play"
+            ],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_motion_vs_accel",
+                  "label": "物体向右运动，滑动摩擦向左，合外力向左，所以加速度向左；速度仍向右，物体在减速。"
+                },
+                {
+                  "id": "r_velocity_direction",
+                  "label": "加速度方向与速度方向相同，因为物体在向右运动。"
+                },
+                {
+                  "id": "r_friction_direction",
+                  "label": "摩擦力与运动方向相同，帮助物体继续向右。"
+                },
+                {
+                  "id": "r_stops_instantly",
+                  "label": "一旦有摩擦，物体会立刻停下来。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "mass": {
+            "type": "control",
+            "path": "controls.mass",
+            "solver": null,
+            "note": null
+          },
+          "applied_force": {
+            "type": "control",
+            "path": "controls.applied_force",
+            "solver": null,
+            "note": null
+          },
+          "opposing_force": {
+            "type": "control",
+            "path": "controls.opposing_force",
+            "solver": null,
+            "note": null
+          },
+          "mu": {
+            "type": "control",
+            "path": "controls.mu",
+            "solver": null,
+            "note": null
+          },
+          "initial_velocity": {
+            "type": "control",
+            "path": "controls.initial_velocity",
+            "solver": null,
+            "note": null
+          },
+          "duration": {
+            "type": "control",
+            "path": "controls.duration",
+            "solver": null,
+            "note": null
+          },
+          "friction_force": {
+            "type": "derived",
+            "path": "derived.friction_force",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "net_force": {
+            "type": "derived",
+            "path": "derived.net_force",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "acceleration": {
+            "type": "derived",
+            "path": "derived.acceleration",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          },
+          "direction": {
+            "type": "derived",
+            "path": "derived.direction",
+            "solver": "physics.horizontal_dynamics",
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "mass": 2.0,
+          "applied_force": 0.0,
+          "mu": 0.25,
+          "initial_velocity": 1.0,
+          "opposing_force": 0.0,
+          "duration": 1.0
+        },
+        "control_ranges": {
+          "mass": [
+            0.5,
+            10.0
+          ],
+          "applied_force": [
+            0.0,
+            50.0
+          ],
+          "mu": [
+            0.0,
+            0.8
+          ],
+          "initial_velocity": [
+            0.5,
+            10.0
+          ],
+          "opposing_force": [
+            0.0,
+            50.0
+          ],
+          "duration": [
+            0.2,
+            5.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "此刻物体的加速度方向是什么？",
+          "value_type": "direction",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "physics",
+          "checker_id": "physics.motion_and_friction",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.0
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "parameter_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "physics",
+        "checker_id": "physics.motion_and_friction",
+        "challenge_type": "cross_concept",
+        "condition_key": "motion_direction",
+        "prediction": {
+          "kind": "single",
+          "metric": "direction",
+          "option_map": {
+            "right": "opt_right",
+            "left": "opt_left",
+            "none": "opt_none"
+          }
+        },
+        "reasoning": {
+          "correct_option": "r_motion_vs_accel",
+          "misconception_map": {
+            "r_velocity_direction": "M_PHYS_DIRECTION_EQUALS_ACCEL",
+            "r_friction_direction": "M_PHYS_DIRECTION_EQUALS_ACCEL",
+            "r_stops_instantly": "M_PHYS_FRICTION_BLOCKS_ALL"
+          }
+        },
+        "tolerance": 0.0,
+        "control_ranges": {
+          "mass": [
+            0.5,
+            10.0
+          ],
+          "applied_force": [
+            0.0,
+            50.0
+          ],
+          "mu": [
+            0.0,
+            0.8
+          ],
+          "initial_velocity": [
+            0.5,
+            10.0
+          ],
+          "opposing_force": [
+            0.0,
+            50.0
+          ],
+          "duration": [
+            0.2,
+            5.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_physics_friction",
+        "variant": "motion_friction"
+      },
+      "validated": true,
+      "next_task_id": null
+    },
+    {
+      "task_id": "offline_math_open_domain_primary",
+      "case_id": "math_open_domain",
+      "kind": "primary",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_math_open_domain_primary",
+        "knowledge_id": "offline_kn_math_open_domain",
+        "concept_id": "math.calculus_extrema",
+        "concept_name": "导数、极值与闭区间最值",
+        "subject": "高等数学",
+        "challenge_type": "condition_change",
+        "challenge_label": "适用条件变化",
+        "title": "只改一个端点：最大值还存在吗？",
+        "learning_objective": "理解定义域的边界条件会改变最值的存在性，区分上确界与取得的最大值。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_math_open_domain",
+          "title": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "original_problem": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "raw_text_excerpt": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "本题中的函数为三次及以下实系数多项式。",
+          "默认在闭区间上讨论；若题目把端点改为开区间，会在条件中明确写出。",
+          "极值指局部极值，最值指给定定义域上的全局最大/最小值。"
+        ],
+        "changed_conditions": [
+          "区间右端点 2 由闭改为开。"
+        ],
+        "unchanged_conditions": [
+          "函数表达式不变。",
+          "左端点仍属于定义域。"
+        ],
+        "condition_key": "open_interval",
+        "condition_label": "定义域边界",
+        "scenario": "题目条件只改了一个括号，结论可能完全不同。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原题的函数是 f(x)=x^3 - 3x，原区间是闭区间 [-2, 2]。",
+                "现在只改一个条件：把区间的右端点 2 改为开区间，即讨论 [-2, 2)。",
+                "函数本身没有变。最大值还存在吗？请注意“有上确界”和“取得最大值”不是一回事。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "f(x) = x^3 - 3x",
+              "caption": "定义域改为 [-2, 2)。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "single_choice",
+            "title": "最大值是否仍存在",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "opt_exists",
+                  "label": "仍然存在最大值"
+                },
+                {
+                  "id": "opt_not_exists",
+                  "label": "最大值不再存在"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "plot",
+            "type": "function_plot",
+            "title": "函数图像",
+            "subtitle": "横轴为 x，纵轴为 f(x)；圆点标记区间内的驻点。",
+            "props": {
+              "open_left": false,
+              "open_right": true,
+              "show_stationary": true,
+              "show_extrema": true,
+              "xlabel": "x",
+              "ylabel": "f(x)"
+            },
+            "bindings": {
+              "a3": "a3",
+              "a2": "a2",
+              "a1": "a1",
+              "a0": "a0",
+              "xmin": "xmin",
+              "xmax": "xmax"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_open",
+                  "label": "开区间端点不属于定义域；如果上确界只在被挖掉的端点逼近，最大值就不存在。"
+                },
+                {
+                  "id": "r_endpoint_ignored",
+                  "label": "区间端点可以取到，所以最大值仍然存在。"
+                },
+                {
+                  "id": "r_derivative_zero",
+                  "label": "只要导数为零，最大值就一定存在。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "a3": {
+            "type": "control",
+            "path": "controls.a3",
+            "solver": null,
+            "note": null
+          },
+          "a2": {
+            "type": "control",
+            "path": "controls.a2",
+            "solver": null,
+            "note": null
+          },
+          "a1": {
+            "type": "control",
+            "path": "controls.a1",
+            "solver": null,
+            "note": null
+          },
+          "a0": {
+            "type": "control",
+            "path": "controls.a0",
+            "solver": null,
+            "note": null
+          },
+          "xmin": {
+            "type": "control",
+            "path": "controls.xmin",
+            "solver": null,
+            "note": null
+          },
+          "xmax": {
+            "type": "control",
+            "path": "controls.xmax",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "a3": 1.0,
+          "a2": 0.0,
+          "a1": -3.0,
+          "a0": 0.0,
+          "xmin": -2.0,
+          "xmax": 2.0
+        },
+        "control_ranges": {
+          "a3": [
+            -10.0,
+            10.0
+          ],
+          "a2": [
+            -10.0,
+            10.0
+          ],
+          "a1": [
+            -10.0,
+            10.0
+          ],
+          "a0": [
+            -10.0,
+            10.0
+          ],
+          "xmin": [
+            -10.0,
+            0.0
+          ],
+          "xmax": [
+            0.0,
+            10.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "在新区间上，最大值是否仍然存在？",
+          "value_type": "single",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "math",
+          "checker_id": "math.polynomial_extrema",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.0
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "parameter_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "math",
+        "checker_id": "math.polynomial_extrema",
+        "challenge_type": "condition_change",
+        "condition_key": "open_interval",
+        "prediction": {
+          "kind": "single",
+          "metric": "max_exists",
+          "option_map": {
+            "true": "opt_exists",
+            "false": "opt_not_exists"
+          }
+        },
+        "reasoning": {
+          "correct_option": "r_open",
+          "misconception_map": {
+            "r_endpoint_ignored": "M_MATH_DOMAIN_IRRELEVANT",
+            "r_derivative_zero": "M_MATH_DERIV_ZERO_IS_EXTREMUM"
+          }
+        },
+        "tolerance": 0.0,
+        "control_ranges": {
+          "a3": [
+            -10.0,
+            10.0
+          ],
+          "a2": [
+            -10.0,
+            10.0
+          ],
+          "a1": [
+            -10.0,
+            10.0
+          ],
+          "a0": [
+            -10.0,
+            10.0
+          ],
+          "xmin": [
+            -10.0,
+            0.0
+          ],
+          "xmax": [
+            0.0,
+            10.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_math_open_domain",
+        "variant": "open_endpoint",
+        "open_right": true
+      },
+      "validated": true,
+      "next_task_id": "offline_math_open_domain_retest"
+    },
+    {
+      "task_id": "offline_math_open_domain_retest",
+      "case_id": "math_open_domain",
+      "kind": "retest",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_math_open_domain_retest",
+        "knowledge_id": "offline_kn_math_open_domain",
+        "concept_id": "math.calculus_extrema",
+        "concept_name": "导数、极值与闭区间最值",
+        "subject": "高等数学",
+        "challenge_type": "parameter_change",
+        "challenge_label": "参数变化",
+        "title": "参数变了，最大值还在原来的地方吗？",
+        "learning_objective": "在参数变化后重新定位驻点，并用闭区间最值方法计算。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_math_open_domain",
+          "title": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "original_problem": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "raw_text_excerpt": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "本题中的函数为三次及以下实系数多项式。",
+          "默认在闭区间上讨论；若题目把端点改为开区间，会在条件中明确写出。",
+          "极值指局部极值，最值指给定定义域上的全局最大/最小值。"
+        ],
+        "changed_conditions": [
+          "函数的三次项保持不变，二次项与一次项系数可改变。"
+        ],
+        "unchanged_conditions": [
+          "讨论区间保持闭区间不变。"
+        ],
+        "condition_key": "parameter_change",
+        "condition_label": "参数变化",
+        "scenario": "不要背上一题的答案：驻点会随参数移动。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原题中的函数保留，但二次项或一次项系数可以改变。",
+                "在同一个闭区间上，改变系数后，最大值还可能由原来的点取得吗？",
+                "先调参数（或直接使用当前值），锁定你的预测，再看图像验证。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "f(x) = a₃x³ + a₂x² + a₁x + a₀",
+              "caption": "系数变化会移动驻点，但不改变“比较驻点与端点”的方法。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "a2",
+                  "label": "二次项系数 a₂",
+                  "min": -6.0,
+                  "max": 6.0,
+                  "step": 0.1,
+                  "unit": "",
+                  "default": 0.0
+                },
+                {
+                  "key": "a1",
+                  "label": "一次项系数 a₁",
+                  "min": -8.0,
+                  "max": 4.0,
+                  "step": 0.1,
+                  "unit": "",
+                  "default": -3.0
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "numeric_input",
+            "title": "你的预测",
+            "subtitle": null,
+            "props": {
+              "label": "预测当前系数下的最大值",
+              "unit": "",
+              "hint": "",
+              "placeholder": "输入数值"
+            },
+            "bindings": {},
+            "events": [
+              "predict",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "plot",
+            "type": "function_plot",
+            "title": "函数图像",
+            "subtitle": "横轴为 x，纵轴为 f(x)；圆点标记区间内的驻点。",
+            "props": {
+              "open_left": false,
+              "open_right": false,
+              "show_stationary": true,
+              "show_extrema": true,
+              "xlabel": "x",
+              "ylabel": "f(x)"
+            },
+            "bindings": {
+              "a3": "a3",
+              "a2": "a2",
+              "a1": "a1",
+              "a0": "a0",
+              "xmin": "xmin",
+              "xmax": "xmax"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_compare",
+                  "label": "闭区间上连续函数的最值只能出现在区间端点或区间内的驻点，需要逐一代入比较。"
+                },
+                {
+                  "id": "r_stationary_only",
+                  "label": "最大值一定在导数为零的驻点处取得。"
+                },
+                {
+                  "id": "r_derivative_zero",
+                  "label": "只要找到导数为零的点，它就是最大值点。"
+                },
+                {
+                  "id": "r_edge_only",
+                  "label": "闭区间的最大值一定在两个端点之一。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "a3": {
+            "type": "control",
+            "path": "controls.a3",
+            "solver": null,
+            "note": null
+          },
+          "a2": {
+            "type": "control",
+            "path": "controls.a2",
+            "solver": null,
+            "note": null
+          },
+          "a1": {
+            "type": "control",
+            "path": "controls.a1",
+            "solver": null,
+            "note": null
+          },
+          "a0": {
+            "type": "control",
+            "path": "controls.a0",
+            "solver": null,
+            "note": null
+          },
+          "xmin": {
+            "type": "control",
+            "path": "controls.xmin",
+            "solver": null,
+            "note": null
+          },
+          "xmax": {
+            "type": "control",
+            "path": "controls.xmax",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "a3": 1.0,
+          "a2": 0.0,
+          "a1": -3.0,
+          "a0": 0.0,
+          "xmin": -2.0,
+          "xmax": 2.0
+        },
+        "control_ranges": {
+          "a3": [
+            -10.0,
+            10.0
+          ],
+          "a2": [
+            -6.0,
+            6.0
+          ],
+          "a1": [
+            -8.0,
+            4.0
+          ],
+          "a0": [
+            -10.0,
+            10.0
+          ],
+          "xmin": [
+            -10.0,
+            0.0
+          ],
+          "xmax": [
+            0.0,
+            10.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "按照当前系数与区间，函数的最大值是多少？",
+          "value_type": "numeric",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "math",
+          "checker_id": "math.polynomial_extrema",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.05
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "parameter_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "math",
+        "checker_id": "math.polynomial_extrema",
+        "challenge_type": "parameter_change",
+        "condition_key": "parameter_change",
+        "prediction": {
+          "kind": "numeric",
+          "metric": "max_y",
+          "tolerance": 0.05,
+          "display": "最大值"
+        },
+        "reasoning": {
+          "correct_option": "r_compare",
+          "misconception_map": {
+            "r_stationary_only": "M_MATH_ENDPOINTS_IGNORED",
+            "r_derivative_zero": "M_MATH_DERIV_ZERO_IS_EXTREMUM",
+            "r_edge_only": "M_MATH_DERIV_ZERO_IS_EXTREMUM"
+          }
+        },
+        "tolerance": 0.05,
+        "control_ranges": {
+          "a3": [
+            -10.0,
+            10.0
+          ],
+          "a2": [
+            -6.0,
+            6.0
+          ],
+          "a1": [
+            -8.0,
+            4.0
+          ],
+          "a0": [
+            -10.0,
+            10.0
+          ],
+          "xmin": [
+            -10.0,
+            0.0
+          ],
+          "xmax": [
+            0.0,
+            10.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_math_open_domain",
+        "variant": "parameter_max"
+      },
+      "validated": true,
+      "next_task_id": null
+    },
+    {
+      "task_id": "offline_control_damping_primary",
+      "case_id": "control_damping",
+      "kind": "primary",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_control_damping_primary",
+        "knowledge_id": "offline_kn_control_damping",
+        "concept_id": "control.second_order_step",
+        "concept_name": "二阶系统阶跃响应与稳定性",
+        "subject": "自动控制原理",
+        "challenge_type": "parameter_change",
+        "challenge_label": "参数变化",
+        "title": "改变阻尼比，超调会怎样变化？",
+        "learning_objective": "在参数变化下使用超调公式，而不把原题数值当作结论。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_control_damping",
+          "title": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "original_problem": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "raw_text_excerpt": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "被控对象近似为单位反馈标准二阶系统，忽略采样、延迟、饱和与未建模动态。",
+          "阶跃输入为单位阶跃，初始条件为零。",
+          "超调量按百分比计算；ζ≥1 时无超调。"
+        ],
+        "changed_conditions": [
+          "只改变阻尼比 ζ；自然频率保持当前参数。"
+        ],
+        "unchanged_conditions": [
+          "系统结构、单位阶跃输入与零初始条件不变。"
+        ],
+        "condition_key": "overshoot",
+        "condition_label": "超调量",
+        "scenario": "熟悉公式的人，更要能预测参数改变后的结果。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原系统形式不变，只允许改变阻尼比 ζ。",
+                "在标准二阶系统中，超调百分比随 ζ 怎样变化？",
+                "先拖动 ζ 设置一个值并预测，再查看阶跃响应与确定性计算。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "超调量 Mp = exp(-πζ/√(1-ζ²)) × 100%",
+              "caption": "仅适用于 0<ζ<1；ζ≥1 时无超调。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "zeta",
+                  "label": "阻尼比 ζ",
+                  "min": 0.0,
+                  "max": 1.2,
+                  "step": 0.05,
+                  "unit": "",
+                  "default": 0.5
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "numeric_input",
+            "title": "你的预测",
+            "subtitle": null,
+            "props": {
+              "label": "预测当前 ζ 下的超调量",
+              "unit": "%",
+              "hint": "若 ζ≥1，请填 0。",
+              "placeholder": "输入数值"
+            },
+            "bindings": {},
+            "events": [
+              "predict",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "response",
+            "type": "step_response_plot",
+            "title": "单位阶跃响应",
+            "subtitle": "横轴为时间（秒），纵轴为输出；虚线表示稳态值 1。",
+            "props": {
+              "show_metrics": false,
+              "unit": "s",
+              "steady_state": 1.0
+            },
+            "bindings": {
+              "zeta": "zeta",
+              "omega_n": "omega_n"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_overshoot_zeta",
+                  "label": "欠阻尼超调量只由 ζ 决定：ζ 越大超调越小；ωₙ 改变的是峰值时间和衰减速度。"
+                },
+                {
+                  "id": "r_omega_peak",
+                  "label": "超调百分比由自然频率 ωₙ 决定。"
+                },
+                {
+                  "id": "r_smaller_zeta",
+                  "label": "ζ 越小，超调量越小。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "zeta": {
+            "type": "control",
+            "path": "controls.zeta",
+            "solver": null,
+            "note": null
+          },
+          "omega_n": {
+            "type": "control",
+            "path": "controls.omega_n",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "zeta": 0.5,
+          "omega_n": 2.0
+        },
+        "control_ranges": {
+          "zeta": [
+            0.0,
+            1.2
+          ],
+          "omega_n": [
+            0.2,
+            10.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "在当前参数下，系统的台阶响应超调量是多少？",
+          "value_type": "numeric",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "control",
+          "checker_id": "control.overshoot",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.5
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "condition_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "control",
+        "checker_id": "control.overshoot",
+        "challenge_type": "parameter_change",
+        "condition_key": "overshoot",
+        "prediction": {
+          "kind": "numeric",
+          "metric": "overshoot_percent",
+          "tolerance": 0.5,
+          "unit": "%",
+          "display": "超调量"
+        },
+        "reasoning": {
+          "correct_option": "r_overshoot_zeta",
+          "misconception_map": {
+            "r_omega_peak": "M_CTRL_OMEGA_AFFECTS_OVERSHOOT",
+            "r_smaller_zeta": "M_CTRL_SMALLER_ZETA_LESS_OVERSHOOT"
+          }
+        },
+        "tolerance": 0.5,
+        "control_ranges": {
+          "zeta": [
+            0.0,
+            1.2
+          ],
+          "omega_n": [
+            0.2,
+            10.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_control_damping",
+        "variant": "overshoot"
+      },
+      "validated": true,
+      "next_task_id": "offline_control_damping_retest"
+    },
+    {
+      "task_id": "offline_control_damping_retest",
+      "case_id": "control_damping",
+      "kind": "retest",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_control_damping_retest",
+        "knowledge_id": "offline_kn_control_damping",
+        "concept_id": "control.second_order_step",
+        "concept_name": "二阶系统阶跃响应与稳定性",
+        "subject": "自动控制原理",
+        "challenge_type": "condition_change",
+        "challenge_label": "适用条件变化",
+        "title": "去掉阻尼项：响应还会停下来吗？",
+        "learning_objective": "识别临界稳定与渐近稳定的区别，理解系统模型条件对结论的影响。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_control_damping",
+          "title": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "original_problem": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "raw_text_excerpt": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "被控对象近似为单位反馈标准二阶系统，忽略采样、延迟、饱和与未建模动态。",
+          "阶跃输入为单位阶跃，初始条件为零。",
+          "超调量按百分比计算；ζ≥1 时无超调。"
+        ],
+        "changed_conditions": [
+          "阻尼项被移除，ζ=0；自然频率仍可调。"
+        ],
+        "unchanged_conditions": [
+          "标准二阶结构、单位反馈与阶跃输入。"
+        ],
+        "condition_key": "stability",
+        "condition_label": "稳定性边界",
+        "scenario": "把模型中的一个参数推到边界，稳定性的结论就会换一种含义。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原题中的阻尼项被拿掉了：ζ=0。",
+                "系统仍是一个标准二阶系统，ωₙ 可以改变。",
+                "去掉阻尼后，阶跃响应会衰减到稳态吗？先预测，再验证。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "ζ = 0",
+              "caption": "特征根位于虚轴 ±jωₙ，只有临界稳定，没有渐近稳定。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "omega_n",
+                  "label": "自然频率 ωₙ",
+                  "min": 0.5,
+                  "max": 8.0,
+                  "step": 0.1,
+                  "unit": "rad/s",
+                  "default": 2.0
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "single_choice",
+            "title": "去掉阻尼后的响应类型",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "opt_under",
+                  "label": "欠阻尼"
+                },
+                {
+                  "id": "opt_critical",
+                  "label": "临界阻尼"
+                },
+                {
+                  "id": "opt_over",
+                  "label": "过阻尼"
+                },
+                {
+                  "id": "opt_undamped",
+                  "label": "无阻尼（持续等幅振荡）"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "response",
+            "type": "step_response_plot",
+            "title": "单位阶跃响应",
+            "subtitle": "横轴为时间（秒），纵轴为输出；虚线表示稳态值 1。",
+            "props": {
+              "show_metrics": false,
+              "unit": "s",
+              "steady_state": 1.0
+            },
+            "bindings": {
+              "zeta": "zeta",
+              "omega_n": "omega_n"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_undamped",
+                  "label": "ζ=0 时特征根为 ±jωₙ，位于虚轴上，系统处于临界稳定，单位阶跃响应是持续等幅振荡。"
+                },
+                {
+                  "id": "r_still_stable",
+                  "label": "ζ=0 时系统渐近稳定，振荡会衰减。"
+                },
+                {
+                  "id": "r_second_order_assumption",
+                  "label": "ζ=0 仍然稳定，因为这是二阶系统。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "zeta": {
+            "type": "control",
+            "path": "controls.zeta",
+            "solver": null,
+            "note": null
+          },
+          "omega_n": {
+            "type": "control",
+            "path": "controls.omega_n",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "zeta": 0.0,
+          "omega_n": 2.0
+        },
+        "control_ranges": {
+          "zeta": [
+            0.0,
+            0.0
+          ],
+          "omega_n": [
+            0.5,
+            8.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "ζ=0 时，系统属于哪一种响应类型？",
+          "value_type": "single",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "control",
+          "checker_id": "control.stability",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.0
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "parameter_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "control",
+        "checker_id": "control.stability",
+        "challenge_type": "condition_change",
+        "condition_key": "stability",
+        "prediction": {
+          "kind": "single",
+          "metric": "damping_class",
+          "option_map": {
+            "underdamped": "opt_under",
+            "critically_damped": "opt_critical",
+            "overdamped": "opt_over",
+            "undamped": "opt_undamped"
+          }
+        },
+        "reasoning": {
+          "correct_option": "r_undamped",
+          "misconception_map": {
+            "r_still_stable": "M_CTRL_ZETA_ZERO_STABLE",
+            "r_second_order_assumption": "M_CTRL_MODEL_ASSUMPTIONS"
+          }
+        },
+        "tolerance": 0.0,
+        "control_ranges": {
+          "zeta": [
+            0.0,
+            0.0
+          ],
+          "omega_n": [
+            0.5,
+            8.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_control_damping",
+        "variant": "undamped"
+      },
+      "validated": true,
+      "next_task_id": null
+    },
+    {
+      "task_id": "offline_economics_price_ceiling_primary",
+      "case_id": "economics_price_ceiling",
+      "kind": "primary",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_economics_price_ceiling_primary",
+        "knowledge_id": "offline_kn_economics_price_ceiling",
+        "concept_id": "economics.supply_demand",
+        "concept_name": "供给、需求与市场均衡",
+        "subject": "经济学",
+        "challenge_type": "condition_change",
+        "challenge_label": "适用条件变化",
+        "title": "价格上限：什么时候才真正起作用？",
+        "learning_objective": "比较价格上限与均衡价格，判断约束力并计算短缺。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_economics_price_ceiling",
+          "title": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "original_problem": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "raw_text_excerpt": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "供给与需求均为线性函数，市场无税收、无外部性、无交易成本。",
+          "需求曲线向下倾斜、供给曲线向上倾斜；Qd、Qs 均表示数量。",
+          "价格上限只在低于均衡价格时产生实际约束；模型用于概念训练，不用于预测真实市场。"
+        ],
+        "changed_conditions": [
+          "在原有均衡市场加入价格上限。"
+        ],
+        "unchanged_conditions": [
+          "供需曲线保持不变。"
+        ],
+        "condition_key": "price_ceiling",
+        "condition_label": "价格上限",
+        "scenario": "政策工具不是标签；先问它有没有约束力。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "原市场的均衡价格是 25.00 元。",
+                "现在政府设置一个价格上限（最高限价），它可能高于、等于或低于均衡价格。",
+                "请预测该市场会出现多少单位短缺，再移动价格上限验证。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "P ≤ P_ceiling",
+              "caption": "价格上限只有在低于均衡价格时才会约束交易；此时 Qd > Qs。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "price_ceiling",
+                  "label": "价格上限",
+                  "min": 0.0,
+                  "max": 40.0,
+                  "step": 0.5,
+                  "unit": "元",
+                  "default": 15.0
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "numeric_input",
+            "title": "你的预测",
+            "subtitle": null,
+            "props": {
+              "label": "预测短缺数量",
+              "unit": "单位",
+              "hint": "",
+              "placeholder": "输入数值"
+            },
+            "bindings": {},
+            "events": [
+              "predict",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "market",
+            "type": "supply_demand_plot",
+            "title": "价格上限与市场短缺",
+            "subtitle": null,
+            "props": {
+              "show_equilibrium": true,
+              "show_ceiling": true,
+              "show_shortage": true
+            },
+            "bindings": {
+              "demand_intercept": "demand_intercept",
+              "demand_slope": "demand_slope",
+              "supply_intercept": "supply_intercept",
+              "supply_slope": "supply_slope",
+              "demand_shift": "demand_shift",
+              "supply_shift": "supply_shift",
+              "price_ceiling": "price_ceiling"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_ceiling",
+                  "label": "先把价格上限与均衡价格比较；只有当上限低于均衡价时才具有约束力，此时 Qd>Qs，出现短缺。"
+                },
+                {
+                  "id": "r_ceiling_always",
+                  "label": "任何价格上限都会造成市场短缺。"
+                },
+                {
+                  "id": "r_ceiling_surplus",
+                  "label": "低于均衡价的价格上限会带来过剩。"
+                },
+                {
+                  "id": "r_ceiling_high",
+                  "label": "即使上限高于均衡价，交易量也会减少。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "demand_intercept": {
+            "type": "control",
+            "path": "controls.demand_intercept",
+            "solver": null,
+            "note": null
+          },
+          "demand_slope": {
+            "type": "control",
+            "path": "controls.demand_slope",
+            "solver": null,
+            "note": null
+          },
+          "supply_intercept": {
+            "type": "control",
+            "path": "controls.supply_intercept",
+            "solver": null,
+            "note": null
+          },
+          "supply_slope": {
+            "type": "control",
+            "path": "controls.supply_slope",
+            "solver": null,
+            "note": null
+          },
+          "demand_shift": {
+            "type": "control",
+            "path": "controls.demand_shift",
+            "solver": null,
+            "note": null
+          },
+          "supply_shift": {
+            "type": "control",
+            "path": "controls.supply_shift",
+            "solver": null,
+            "note": null
+          },
+          "price_ceiling": {
+            "type": "control",
+            "path": "controls.price_ceiling",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "demand_intercept": 120.0,
+          "demand_slope": 2.0,
+          "supply_intercept": 20.0,
+          "supply_slope": 2.0,
+          "demand_shift": 0.0,
+          "supply_shift": 0.0,
+          "price_ceiling": 15.0
+        },
+        "control_ranges": {
+          "demand_intercept": [
+            20.0,
+            500.0
+          ],
+          "demand_slope": [
+            0.1,
+            20.0
+          ],
+          "supply_intercept": [
+            0.0,
+            300.0
+          ],
+          "supply_slope": [
+            0.1,
+            20.0
+          ],
+          "demand_shift": [
+            -50.0,
+            50.0
+          ],
+          "supply_shift": [
+            -50.0,
+            50.0
+          ],
+          "price_ceiling": [
+            0.0,
+            40.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "在当前价格上限下，市场短缺数量是多少？",
+          "value_type": "numeric",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "economics",
+          "checker_id": "economics.price_ceiling",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.1
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "cross_concept",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "economics",
+        "checker_id": "economics.price_ceiling",
+        "challenge_type": "condition_change",
+        "condition_key": "price_ceiling",
+        "prediction": {
+          "kind": "numeric",
+          "metric": "shortage",
+          "tolerance": 0.1,
+          "unit": "单位",
+          "display": "短缺数量"
+        },
+        "reasoning": {
+          "correct_option": "r_ceiling",
+          "misconception_map": {
+            "r_ceiling_always": "M_ECON_CEILING_ALWAYS_BINDS",
+            "r_ceiling_surplus": "M_ECON_SHORTAGE_SURPLUS",
+            "r_ceiling_high": "M_ECON_CEILING_ALWAYS_BINDS"
+          }
+        },
+        "tolerance": 0.1,
+        "control_ranges": {
+          "demand_intercept": [
+            20.0,
+            500.0
+          ],
+          "demand_slope": [
+            0.1,
+            20.0
+          ],
+          "supply_intercept": [
+            0.0,
+            300.0
+          ],
+          "supply_slope": [
+            0.1,
+            20.0
+          ],
+          "demand_shift": [
+            -50.0,
+            50.0
+          ],
+          "supply_shift": [
+            -50.0,
+            50.0
+          ],
+          "price_ceiling": [
+            0.0,
+            40.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_economics_price_ceiling",
+        "variant": "price_ceiling"
+      },
+      "validated": true,
+      "next_task_id": "offline_economics_price_ceiling_retest"
+    },
+    {
+      "task_id": "offline_economics_price_ceiling_retest",
+      "case_id": "economics_price_ceiling",
+      "kind": "retest",
+      "spec": {
+        "schema_version": "1.0",
+        "task_id": "offline_economics_price_ceiling_retest",
+        "knowledge_id": "offline_kn_economics_price_ceiling",
+        "concept_id": "economics.supply_demand",
+        "concept_name": "供给、需求与市场均衡",
+        "subject": "经济学",
+        "challenge_type": "cross_concept",
+        "challenge_label": "多知识关联",
+        "title": "两条曲线同时移动：价格和数量一定同向吗？",
+        "learning_objective": "分别分析需求与供给移动的影响，再把两种效应合成。",
+        "source_reference": {
+          "knowledge_id": "offline_kn_economics_price_ceiling",
+          "title": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "original_problem": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "raw_text_excerpt": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
+          "captured_at": "2026-12-22T10:19:55+00:00"
+        },
+        "assumptions": [
+          "供给与需求均为线性函数，市场无税收、无外部性、无交易成本。",
+          "需求曲线向下倾斜、供给曲线向上倾斜；Qd、Qs 均表示数量。",
+          "价格上限只在低于均衡价格时产生实际约束；模型用于概念训练，不用于预测真实市场。"
+        ],
+        "changed_conditions": [
+          "需求和供给曲线同时发生移动。"
+        ],
+        "unchanged_conditions": [
+          "线性供需模型、无税收与外部性。"
+        ],
+        "condition_key": "curve_shift",
+        "condition_label": "曲线移动",
+        "scenario": "当两个条件同时改变时，结论不能靠单独的方向记忆拼出来。",
+        "components": [
+          {
+            "id": "brief",
+            "type": "text_brief",
+            "title": "情境",
+            "subtitle": null,
+            "props": {
+              "paragraphs": [
+                "需求曲线和供给曲线同时移动：居民收入提高使需求增加，技术进步使供给增加。",
+                "两个变化同时发生时，均衡价格和数量的方向可能不同。",
+                "请预测新的均衡价格，再查看两条曲线共同移动的结果。"
+              ]
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "formula",
+            "type": "formula",
+            "title": "关系式",
+            "subtitle": null,
+            "props": {
+              "expression": "Qd = a + ΔD - bP，Qs = c + ΔS + dP",
+              "caption": "ΔD、ΔS 分别表示需求与供给的整体移动。"
+            },
+            "bindings": {},
+            "events": [],
+            "editable": false,
+            "visibility": "always"
+          },
+          {
+            "id": "controls",
+            "type": "parameter_sliders",
+            "title": "调整情境条件",
+            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "props": {
+              "parameters": [
+                {
+                  "key": "demand_shift",
+                  "label": "需求移动",
+                  "min": -20.0,
+                  "max": 20.0,
+                  "step": 1.0,
+                  "unit": "",
+                  "default": 8.0
+                },
+                {
+                  "key": "supply_shift",
+                  "label": "供给移动",
+                  "min": -20.0,
+                  "max": 20.0,
+                  "step": 1.0,
+                  "unit": "",
+                  "default": 4.0
+                }
+              ]
+            },
+            "bindings": {},
+            "events": [
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "prediction",
+            "type": "numeric_input",
+            "title": "你的预测",
+            "subtitle": null,
+            "props": {
+              "label": "预测新的均衡价格",
+              "unit": "元",
+              "hint": "",
+              "placeholder": "输入数值"
+            },
+            "bindings": {},
+            "events": [
+              "predict",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "market",
+            "type": "supply_demand_plot",
+            "title": "供需同时移动",
+            "subtitle": null,
+            "props": {
+              "show_equilibrium": true,
+              "show_ceiling": false,
+              "show_shift_arrows": true
+            },
+            "bindings": {
+              "demand_intercept": "demand_intercept",
+              "demand_slope": "demand_slope",
+              "supply_intercept": "supply_intercept",
+              "supply_slope": "supply_slope",
+              "demand_shift": "demand_shift",
+              "supply_shift": "supply_shift",
+              "price_ceiling": "price_ceiling"
+            },
+            "events": [],
+            "editable": false,
+            "visibility": "after_prediction"
+          },
+          {
+            "id": "reasoning",
+            "type": "single_choice",
+            "title": "你的依据",
+            "subtitle": null,
+            "props": {
+              "options": [
+                {
+                  "id": "r_both",
+                  "label": "两条曲线同时移动时，要分别看需求与供给变化对价格和数量的影响，再合成。数量方向通常较确定，价格取决于移动幅度。"
+                },
+                {
+                  "id": "r_only_demand",
+                  "label": "供给右移不会影响均衡结果。"
+                },
+                {
+                  "id": "r_curve_move",
+                  "label": "需求右移就是沿需求曲线向右下方移动。"
+                }
+              ],
+              "mode": "single"
+            },
+            "bindings": {},
+            "events": [
+              "select"
+            ],
+            "editable": true,
+            "visibility": "always"
+          },
+          {
+            "id": "explanation",
+            "type": "explanation",
+            "title": "用自己的话补一句",
+            "subtitle": null,
+            "props": {
+              "prompt": "可选。用自己的话说明为什么，或指出你仍不确定的地方。",
+              "placeholder": "例如：合外力要先减去摩擦力……",
+              "allow_voice": true
+            },
+            "bindings": {},
+            "events": [
+              "voice",
+              "change"
+            ],
+            "editable": true,
+            "visibility": "always"
+          }
+        ],
+        "data_bindings": {
+          "demand_intercept": {
+            "type": "control",
+            "path": "controls.demand_intercept",
+            "solver": null,
+            "note": null
+          },
+          "demand_slope": {
+            "type": "control",
+            "path": "controls.demand_slope",
+            "solver": null,
+            "note": null
+          },
+          "supply_intercept": {
+            "type": "control",
+            "path": "controls.supply_intercept",
+            "solver": null,
+            "note": null
+          },
+          "supply_slope": {
+            "type": "control",
+            "path": "controls.supply_slope",
+            "solver": null,
+            "note": null
+          },
+          "demand_shift": {
+            "type": "control",
+            "path": "controls.demand_shift",
+            "solver": null,
+            "note": null
+          },
+          "supply_shift": {
+            "type": "control",
+            "path": "controls.supply_shift",
+            "solver": null,
+            "note": null
+          },
+          "price_ceiling": {
+            "type": "control",
+            "path": "controls.price_ceiling",
+            "solver": null,
+            "note": null
+          }
+        },
+        "control_defaults": {
+          "demand_intercept": 120.0,
+          "demand_slope": 2.0,
+          "supply_intercept": 20.0,
+          "supply_slope": 2.0,
+          "demand_shift": 8.0,
+          "supply_shift": 4.0,
+          "price_ceiling": 0.0
+        },
+        "control_ranges": {
+          "demand_intercept": [
+            20.0,
+            500.0
+          ],
+          "demand_slope": [
+            0.1,
+            20.0
+          ],
+          "supply_intercept": [
+            0.0,
+            300.0
+          ],
+          "supply_slope": [
+            0.1,
+            20.0
+          ],
+          "demand_shift": [
+            -20.0,
+            20.0
+          ],
+          "supply_shift": [
+            -20.0,
+            20.0
+          ],
+          "price_ceiling": [
+            0.0,
+            500.0
+          ]
+        },
+        "prediction_requirement": {
+          "required": true,
+          "component_id": "prediction",
+          "prompt": "在两条曲线同时移动后，新的均衡价格是多少？",
+          "value_type": "numeric",
+          "commit_label": "锁定预测"
+        },
+        "reasoning_requirement": {
+          "required": true,
+          "component_id": "reasoning",
+          "prompt": "你依据哪一条推理作出判断？"
+        },
+        "explanation_requirement": {
+          "required": false,
+          "component_id": "explanation",
+          "prompt": "用自己的话补充理由（可选）。",
+          "min_chars": 0
+        },
+        "validation_method": {
+          "type": "deterministic",
+          "engine": "economics",
+          "checker_id": "economics.simultaneous_shift",
+          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "tolerance": 0.1
+        },
+        "feedback_policy": {
+          "reveal_truth_after_prediction": true,
+          "show_independent_verification": true,
+          "allow_retry": false,
+          "show_confidence": true
+        },
+        "next_task_policy": {
+          "mode": "diagnosis_driven",
+          "fallback_type": "parameter_change",
+          "max_attempts": 8
+        },
+        "generation": {
+          "mode": "offline",
+          "ai_assisted": false,
+          "model": null,
+          "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
+          "created_at": "2026-12-22T10:19:55+00:00",
+          "cached": true
+        }
+      },
+      "check": {
+        "engine": "economics",
+        "checker_id": "economics.simultaneous_shift",
+        "challenge_type": "cross_concept",
+        "condition_key": "curve_shift",
+        "prediction": {
+          "kind": "numeric",
+          "metric": "equilibrium_price",
+          "tolerance": 0.1,
+          "unit": "元",
+          "display": "均衡价格"
+        },
+        "reasoning": {
+          "correct_option": "r_both",
+          "misconception_map": {
+            "r_only_demand": "M_ECON_SHIFT_VS_MOVEMENT",
+            "r_curve_move": "M_ECON_SHIFT_VS_MOVEMENT"
+          }
+        },
+        "tolerance": 0.1,
+        "control_ranges": {
+          "demand_intercept": [
+            20.0,
+            500.0
+          ],
+          "demand_slope": [
+            0.1,
+            20.0
+          ],
+          "supply_intercept": [
+            0.0,
+            300.0
+          ],
+          "supply_slope": [
+            0.1,
+            20.0
+          ],
+          "demand_shift": [
+            -20.0,
+            20.0
+          ],
+          "supply_shift": [
+            -20.0,
+            20.0
+          ],
+          "price_ceiling": [
+            0.0,
+            500.0
+          ]
+        },
+        "generated_at": "2026-12-22T10:19:55+00:00",
+        "knowledge_id": "offline_kn_economics_price_ceiling",
+        "variant": "simultaneous_shift"
+      },
+      "validated": true,
+      "next_task_id": null
+    }
+  ]
+}
