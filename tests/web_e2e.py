@@ -95,6 +95,7 @@ with sync_playwright() as p:
     page.wait_for_selector("[data-testid=challenge-lock]")
     page.locator("#prediction-input").fill("1.57")
     page.locator(".reasoning-card label.choice").filter(has_text="合外力是拉力与摩擦力的矢量和").first.click()
+    assert page.locator(".reasoning-card label.choice.selected").count() == 1
     page.screenshot(path=SHOTS / "challenge_pre.png", full_page=True)
     page.locator("[data-testid=challenge-lock]").click()
     page.wait_for_selector("[data-testid=challenge-submit]")
@@ -163,7 +164,7 @@ with sync_playwright() as p:
     assert page.locator(".condition-detail .attempt-row").count() >= 1
     page.screenshot(path=SHOTS / "map.png", full_page=True)
     page.locator(".map-tab").filter(has_text="数学").click()
-    page.wait_for_selector(".map-summary h2")
+    page.wait_for_function("() => document.querySelector('.map-summary h2')?.textContent.includes('极值')")
     assert "极值" in page.locator(".map-summary h2").inner_text()
     print("PASS map: condition evidence and subject switching")
 

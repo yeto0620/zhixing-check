@@ -1102,6 +1102,12 @@ function animateMotion(button) {
   window.requestAnimationFrame(run);
 }
 
+function syncChoiceGroup(name) {
+  document.querySelectorAll(`input[name="${name}"]`).forEach((input) => {
+    input.closest("label")?.classList.toggle("selected", input.checked);
+  });
+}
+
 function handleClick(event) {
   const target = event.target.closest("[data-action]");
   if (!target) return;
@@ -1145,8 +1151,10 @@ function handleChange(event) {
   if (target.name === "prediction" && target.type === "radio") {
     challenge.prediction = target.value;
     challenge.predictionText = optionLabel(challenge.task, challenge.task.spec.prediction_requirement.component_id, target.value);
+    syncChoiceGroup("prediction");
   } else if (target.name === "reasoning" && target.type === "radio") {
     challenge.reasoningOption = target.value;
+    syncChoiceGroup("reasoning");
   } else if (target.id === "prediction-input") {
     challenge.predictionText = target.value;
     const parsed = Number(target.value);
