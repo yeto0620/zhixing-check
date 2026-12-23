@@ -2,7 +2,7 @@
   "pack_version": "1.0",
   "protocol_version": "1.0",
   "pack_id": "zhixing-offline-v1",
-  "generated_at": "2026-12-22T10:19:55+00:00",
+  "generated_at": "2026-12-23T09:24:14+00:00",
   "generator": "backend/scripts/build_offline_pack.py",
   "description": "已真实生成、保存并通过确定性自检的离线演示任务。App 必须明确标注为缓存任务。",
   "validation": {
@@ -151,7 +151,7 @@
       "subject": "计算机编程",
       "name": "数组、循环与边界条件",
       "short_name": "编程",
-      "description": "预测边界输入下的代码行为，并在隔离的解释器中修复与验证。",
+      "description": "看边界输入下代码会怎样，再修复、看结果。",
       "conditions": [
         {
           "key": "loop_boundary",
@@ -361,7 +361,7 @@
       "followup_question": "如果 n 可以小于数组长度，循环边界应该怎么写才覆盖前 n 项？"
     },
     "M_PROG_EMPTY_UNCHECKED": {
-      "title": "空输入是必须验证的边界",
+      "title": "空输入也要试一试",
       "micro_explanation": "空列表不能访问 nums[0]，n=0 时应直接返回单位元（如 0 或空结果）。",
       "key_condition": "在循环与下标访问之前处理边界条件。",
       "contrast": "空列表的长度为 0，不是“肯定有第一项”。",
@@ -527,7 +527,7 @@
         "extraction_source": "rule",
         "extraction_notes": "规则解析完成；数值来自原文",
         "supported": true,
-        "created_at": "2026-12-22T10:19:55+00:00"
+        "created_at": "2026-12-23T09:24:14+00:00"
       },
       "primary_task_id": "offline_physics_friction_primary",
       "retest_task_id": "offline_physics_friction_retest",
@@ -600,7 +600,7 @@
         "extraction_source": "rule",
         "extraction_notes": "规则解析完成；数值来自原文",
         "supported": true,
-        "created_at": "2026-12-22T10:19:55+00:00"
+        "created_at": "2026-12-23T09:24:14+00:00"
       },
       "primary_task_id": "offline_math_open_domain_primary",
       "retest_task_id": "offline_math_open_domain_retest",
@@ -669,7 +669,7 @@
         "extraction_source": "rule",
         "extraction_notes": "规则解析完成；数值来自原文",
         "supported": true,
-        "created_at": "2026-12-22T10:19:55+00:00"
+        "created_at": "2026-12-23T09:24:14+00:00"
       },
       "primary_task_id": "offline_control_damping_primary",
       "retest_task_id": "offline_control_damping_retest",
@@ -743,7 +743,7 @@
         "extraction_source": "rule",
         "extraction_notes": "规则解析完成；数值来自原文",
         "supported": true,
-        "created_at": "2026-12-22T10:19:55+00:00"
+        "created_at": "2026-12-23T09:24:14+00:00"
       },
       "primary_task_id": "offline_economics_price_ceiling_primary",
       "retest_task_id": "offline_economics_price_ceiling_retest",
@@ -764,7 +764,7 @@
         "concept_name": "牛顿第二定律与摩擦力",
         "subject": "大学物理",
         "challenge_type": "condition_change",
-        "challenge_label": "适用条件变化",
+        "challenge_label": "换个条件",
         "title": "把“光滑”改成“有摩擦”：结论还成立吗？",
         "learning_objective": "在条件变化后重新求合外力，理解摩擦力对 F_net = ma 的影响。",
         "source_reference": {
@@ -772,7 +772,7 @@
           "title": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
           "original_problem": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
           "raw_text_excerpt": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "研究水平面上的单个质点或可视为质点的刚体。",
@@ -799,7 +799,7 @@
               "paragraphs": [
                 "原题：质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
                 "变化：不再忽略摩擦，给定动摩擦因数 μ=0.35。",
-                "问题：物体仍从静止开始。请先预测加速度，再锁定预测并查看受力图。"
+                "问题：物体仍从静止开始。先猜一个加速度，再看答案和受力图。"
               ]
             },
             "bindings": {},
@@ -825,7 +825,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -887,7 +887,7 @@
             "id": "force_scene",
             "type": "force_diagram",
             "title": "动态受力图",
-            "subtitle": "箭头长度按当前参数计算；绿色为合外力方向。",
+            "subtitle": "箭头长度按当前参数计算；蓝色是合外力方向。",
             "props": {
               "show_velocity": false,
               "show_net": false,
@@ -911,7 +911,7 @@
             "id": "motion",
             "type": "motion_animation",
             "title": "运动回放",
-            "subtitle": "验证前后均可观察；预测后才显示运动结果。",
+            "subtitle": "做完再显示运动。",
             "props": {
               "duration": 1.0,
               "show_position": true
@@ -1080,24 +1080,24 @@
           "component_id": "prediction",
           "prompt": "加入摩擦后，物体的加速度大小是多少？",
           "value_type": "numeric",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "physics",
           "checker_id": "physics.horizontal_dynamics",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.15
         },
         "feedback_policy": {
@@ -1116,7 +1116,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -1167,7 +1167,7 @@
             5.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_physics_friction",
         "variant": "friction_accel"
       },
@@ -1186,7 +1186,7 @@
         "concept_name": "牛顿第二定律与摩擦力",
         "subject": "大学物理",
         "challenge_type": "cross_concept",
-        "challenge_label": "多知识关联",
+        "challenge_label": "串起来想",
         "title": "速度向右，加速度也一定向右吗？",
         "learning_objective": "把牛顿第二定律、摩擦力与运动状态联系起来，区分速度方向与加速度方向。",
         "source_reference": {
@@ -1194,7 +1194,7 @@
           "title": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
           "original_problem": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
           "raw_text_excerpt": "质量2kg的物体在光滑水平面上，受到水平向右10N的拉力，求加速度。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "研究水平面上的单个质点或可视为质点的刚体。",
@@ -1220,7 +1220,7 @@
               "paragraphs": [
                 "情境变化：滑块原本以一定初速度向右运动。现在撤去水平拉力，只保留水平面的摩擦。",
                 "注意：物体此刻仍在向右运动，但“运动方向”和“加速度方向”是两个问题。",
-                "先预测加速度方向；锁定后查看受力图与运动回放，再说明你的依据。"
+                "先猜加速度方向，再看受力图和运动回放，并说说你的理由。"
               ]
             },
             "bindings": {},
@@ -1246,7 +1246,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -1321,7 +1321,7 @@
             "id": "force_scene",
             "type": "force_diagram",
             "title": "动态受力图",
-            "subtitle": "箭头长度按当前参数计算；绿色为合外力方向。",
+            "subtitle": "箭头长度按当前参数计算；蓝色是合外力方向。",
             "props": {
               "show_velocity": true,
               "show_net": false,
@@ -1345,7 +1345,7 @@
             "id": "motion",
             "type": "motion_animation",
             "title": "运动回放",
-            "subtitle": "验证前后均可观察；预测后才显示运动结果。",
+            "subtitle": "做完再显示运动。",
             "props": {
               "duration": 1.0,
               "show_position": true
@@ -1514,24 +1514,24 @@
           "component_id": "prediction",
           "prompt": "此刻物体的加速度方向是什么？",
           "value_type": "direction",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "physics",
           "checker_id": "physics.motion_and_friction",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.0
         },
         "feedback_policy": {
@@ -1550,7 +1550,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -1603,7 +1603,7 @@
             5.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_physics_friction",
         "variant": "motion_friction"
       },
@@ -1622,7 +1622,7 @@
         "concept_name": "导数、极值与闭区间最值",
         "subject": "高等数学",
         "challenge_type": "condition_change",
-        "challenge_label": "适用条件变化",
+        "challenge_label": "换个条件",
         "title": "只改一个端点：最大值还存在吗？",
         "learning_objective": "理解定义域的边界条件会改变最值的存在性，区分上确界与取得的最大值。",
         "source_reference": {
@@ -1630,7 +1630,7 @@
           "title": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
           "original_problem": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
           "raw_text_excerpt": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "本题中的函数为三次及以下实系数多项式。",
@@ -1854,24 +1854,24 @@
           "component_id": "prediction",
           "prompt": "在新区间上，最大值是否仍然存在？",
           "value_type": "single",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "math",
           "checker_id": "math.polynomial_extrema",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.0
         },
         "feedback_policy": {
@@ -1890,7 +1890,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -1941,7 +1941,7 @@
             10.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_math_open_domain",
         "variant": "open_endpoint",
         "open_right": true
@@ -1961,7 +1961,7 @@
         "concept_name": "导数、极值与闭区间最值",
         "subject": "高等数学",
         "challenge_type": "parameter_change",
-        "challenge_label": "参数变化",
+        "challenge_label": "改个数字",
         "title": "参数变了，最大值还在原来的地方吗？",
         "learning_objective": "在参数变化后重新定位驻点，并用闭区间最值方法计算。",
         "source_reference": {
@@ -1969,7 +1969,7 @@
           "title": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
           "original_problem": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
           "raw_text_excerpt": "设 f(x)=x^3-3x，讨论区间 [-2,2] 上的最大值与最小值。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "本题中的函数为三次及以下实系数多项式。",
@@ -1995,7 +1995,7 @@
               "paragraphs": [
                 "原题中的函数保留，但二次项或一次项系数可以改变。",
                 "在同一个闭区间上，改变系数后，最大值还可能由原来的点取得吗？",
-                "先调参数（或直接使用当前值），锁定你的预测，再看图像验证。"
+                "可以先调条件，写下答案，再看图。"
               ]
             },
             "bindings": {},
@@ -2021,7 +2021,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -2224,24 +2224,24 @@
           "component_id": "prediction",
           "prompt": "按照当前系数与区间，函数的最大值是多少？",
           "value_type": "numeric",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "math",
           "checker_id": "math.polynomial_extrema",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.05
         },
         "feedback_policy": {
@@ -2260,7 +2260,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -2310,7 +2310,7 @@
             10.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_math_open_domain",
         "variant": "parameter_max"
       },
@@ -2329,7 +2329,7 @@
         "concept_name": "二阶系统阶跃响应与稳定性",
         "subject": "自动控制原理",
         "challenge_type": "parameter_change",
-        "challenge_label": "参数变化",
+        "challenge_label": "改个数字",
         "title": "改变阻尼比，超调会怎样变化？",
         "learning_objective": "在参数变化下使用超调公式，而不把原题数值当作结论。",
         "source_reference": {
@@ -2337,7 +2337,7 @@
           "title": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
           "original_problem": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
           "raw_text_excerpt": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "被控对象近似为单位反馈标准二阶系统，忽略采样、延迟、饱和与未建模动态。",
@@ -2389,7 +2389,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -2526,26 +2526,26 @@
         "prediction_requirement": {
           "required": true,
           "component_id": "prediction",
-          "prompt": "在当前参数下，系统的台阶响应超调量是多少？",
+          "prompt": "在当前参数下，系统的阶跃响应超调量是多少？",
           "value_type": "numeric",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "control",
           "checker_id": "control.overshoot",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.5
         },
         "feedback_policy": {
@@ -2564,7 +2564,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -2598,7 +2598,7 @@
             10.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_control_damping",
         "variant": "overshoot"
       },
@@ -2617,7 +2617,7 @@
         "concept_name": "二阶系统阶跃响应与稳定性",
         "subject": "自动控制原理",
         "challenge_type": "condition_change",
-        "challenge_label": "适用条件变化",
+        "challenge_label": "换个条件",
         "title": "去掉阻尼项：响应还会停下来吗？",
         "learning_objective": "识别临界稳定与渐近稳定的区别，理解系统模型条件对结论的影响。",
         "source_reference": {
@@ -2625,7 +2625,7 @@
           "title": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
           "original_problem": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
           "raw_text_excerpt": "某系统阻尼比 ζ=0.5，自然频率 ω_n=2 rad/s，求超调量。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "被控对象近似为单位反馈标准二阶系统，忽略采样、延迟、饱和与未建模动态。",
@@ -2651,7 +2651,7 @@
               "paragraphs": [
                 "原题中的阻尼项被拿掉了：ζ=0。",
                 "系统仍是一个标准二阶系统，ωₙ 可以改变。",
-                "去掉阻尼后，阶跃响应会衰减到稳态吗？先预测，再验证。"
+                "去掉阻尼后，响应还会停下来吗？先猜，再看答案。"
               ]
             },
             "bindings": {},
@@ -2677,7 +2677,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -2830,24 +2830,24 @@
           "component_id": "prediction",
           "prompt": "ζ=0 时，系统属于哪一种响应类型？",
           "value_type": "single",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "control",
           "checker_id": "control.stability",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.0
         },
         "feedback_policy": {
@@ -2866,7 +2866,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -2903,7 +2903,7 @@
             8.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_control_damping",
         "variant": "undamped"
       },
@@ -2922,7 +2922,7 @@
         "concept_name": "供给、需求与市场均衡",
         "subject": "经济学",
         "challenge_type": "condition_change",
-        "challenge_label": "适用条件变化",
+        "challenge_label": "换个条件",
         "title": "价格上限：什么时候才真正起作用？",
         "learning_objective": "比较价格上限与均衡价格，判断约束力并计算短缺。",
         "source_reference": {
@@ -2930,7 +2930,7 @@
           "title": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
           "original_problem": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
           "raw_text_excerpt": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "供给与需求均为线性函数，市场无税收、无外部性、无交易成本。",
@@ -2956,7 +2956,7 @@
               "paragraphs": [
                 "原市场的均衡价格是 25.00 元。",
                 "现在政府设置一个价格上限（最高限价），它可能高于、等于或低于均衡价格。",
-                "请预测该市场会出现多少单位短缺，再移动价格上限验证。"
+                "先猜市场会出现多少短缺，再调价格上限看结果。"
               ]
             },
             "bindings": {},
@@ -2982,7 +2982,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -3185,24 +3185,24 @@
           "component_id": "prediction",
           "prompt": "在当前价格上限下，市场短缺数量是多少？",
           "value_type": "numeric",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "economics",
           "checker_id": "economics.price_ceiling",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.1
         },
         "feedback_policy": {
@@ -3221,7 +3221,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -3276,7 +3276,7 @@
             40.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_economics_price_ceiling",
         "variant": "price_ceiling"
       },
@@ -3295,7 +3295,7 @@
         "concept_name": "供给、需求与市场均衡",
         "subject": "经济学",
         "challenge_type": "cross_concept",
-        "challenge_label": "多知识关联",
+        "challenge_label": "串起来想",
         "title": "两条曲线同时移动：价格和数量一定同向吗？",
         "learning_objective": "分别分析需求与供给移动的影响，再把两种效应合成。",
         "source_reference": {
@@ -3303,7 +3303,7 @@
           "title": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
           "original_problem": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
           "raw_text_excerpt": "需求函数 Qd=120-2P，供给函数 Qs=20+2P，求均衡价格。",
-          "captured_at": "2026-12-22T10:19:55+00:00"
+          "captured_at": "2026-12-23T09:24:14+00:00"
         },
         "assumptions": [
           "供给与需求均为线性函数，市场无税收、无外部性、无交易成本。",
@@ -3355,7 +3355,7 @@
             "id": "controls",
             "type": "parameter_sliders",
             "title": "调整情境条件",
-            "subtitle": "先设定参数，再锁定预测。锁定后参数会冻结。",
+            "subtitle": "可以先调整条件，再写下答案。",
             "props": {
               "parameters": [
                 {
@@ -3563,24 +3563,24 @@
           "component_id": "prediction",
           "prompt": "在两条曲线同时移动后，新的均衡价格是多少？",
           "value_type": "numeric",
-          "commit_label": "锁定预测"
+          "commit_label": "看答案"
         },
         "reasoning_requirement": {
           "required": true,
           "component_id": "reasoning",
-          "prompt": "你依据哪一条推理作出判断？"
+          "prompt": "为什么这么想？"
         },
         "explanation_requirement": {
           "required": false,
           "component_id": "explanation",
-          "prompt": "用自己的话补充理由（可选）。",
+          "prompt": "再补一句（可选）。",
           "min_chars": 0
         },
         "validation_method": {
           "type": "deterministic",
           "engine": "economics",
           "checker_id": "economics.simultaneous_shift",
-          "description": "独立确定性检查器计算结果；AI 不参与标准答案生成。",
+          "description": "答案由本地计算器算出，AI 不参与。",
           "tolerance": 0.1
         },
         "feedback_policy": {
@@ -3599,7 +3599,7 @@
           "ai_assisted": false,
           "model": null,
           "ai_notes": "离线缓存复测案例，由后端确定性引擎预生成并通过自检。",
-          "created_at": "2026-12-22T10:19:55+00:00",
+          "created_at": "2026-12-23T09:24:14+00:00",
           "cached": true
         }
       },
@@ -3653,7 +3653,7 @@
             500.0
           ]
         },
-        "generated_at": "2026-12-22T10:19:55+00:00",
+        "generated_at": "2026-12-23T09:24:14+00:00",
         "knowledge_id": "offline_kn_economics_price_ceiling",
         "variant": "simultaneous_shift"
       },

@@ -118,8 +118,8 @@ function buildRepair(pack, outcome, misconception, engine) {
   if (outcome === "insufficient_evidence") {
     return {
       title: "先把依据说清楚，再判断",
-      microExplanation: "缺少依据时，系统不会把一次作答包装成确定结论。",
-      keyCondition: "预测 + 依据 + 验证",
+      microExplanation: "先选一个理由，别只写答案。",
+      keyCondition: "先猜，再说理由",
       contrast: "答案与推理是两类证据。",
       counterexample: "猜中选项不代表能解释。",
       followupQuestion: "你会怎样说明自己的理由？",
@@ -186,18 +186,18 @@ export function verifyTask({ pack, task, response, priorMisconceptionCount = 0 }
 
   const specific = outcome === "weak_reasoning" || outcome === "misconception" ? selectedMisconception : null;
   let label;
-  if (outcome === "secure") label = "当前情境已验证";
-  else if (outcome === "insufficient_evidence") label = "证据不足";
-  else if (outcome === "weak_reasoning") label = specific ? pack.misconception_labels?.[specific] || "答案正确但依据不充分" : "答案正确但依据不充分";
-  else if (outcome === "procedural_error") label = "概念方向正确，数值/过程出现偏差";
-  else label = specific ? pack.misconception_labels?.[specific] || "存在概念混淆，需进一步定位" : "存在概念混淆，需进一步定位";
+  if (outcome === "secure") label = "答对了";
+  else if (outcome === "insufficient_evidence") label = "还差一个理由";
+  else if (outcome === "weak_reasoning") label = specific ? pack.misconception_labels?.[specific] || "理由不对" : "理由不对";
+  else if (outcome === "procedural_error") label = "思路对，算错了";
+  else label = specific ? pack.misconception_labels?.[specific] || "没想对" : "没想对";
 
   const outcomeMessage = {
-    secure: "预测与依据均与离线确定性检查器一致。这只是缓存情境中的一次证据。",
-    weak_reasoning: "最终结果正确，但依据选项与检查器不一致。",
-    procedural_error: "你的依据指向了正确关系，但计算或执行过程有偏差。",
-    insufficient_evidence: "缺少可核验依据，本轮不强行下结论。",
-    misconception: "预测与依据同时指向一个可识别的概念误区；单次证据仍只是待复核假设。",
+    secure: "这题答对了。换个条件，再试一次。",
+    weak_reasoning: "答案对了，但理由还差一点。",
+    procedural_error: "思路是对的，计算或代入出了偏差。",
+    insufficient_evidence: "先选一个理由，才能看看你是不是真懂。",
+    misconception: "答案和理由都偏了，看看问题出在哪。",
   }[outcome];
 
   let status;
@@ -219,9 +219,9 @@ export function verifyTask({ pack, task, response, priorMisconceptionCount = 0 }
 
   const evidence = [
     `任务：${spec.title}`,
-    `预测：${shownPrediction}；独立检查器期望：${expectedDisplay}。`,
-    `依据：${reasoningOption ? optionLabel(spec, spec.reasoning_requirement.component_id, reasoningOption).replace(/[。；;，,]$/, "") : "未选择"}。`,
-    `离线任务自检状态：${task.validated ? "已通过" : "未验证"}；来源为服务端预生成缓存。`,
+    `你的答案：${shownPrediction}；正确答案：${expectedDisplay}。`,
+    `理由：${reasoningOption ? optionLabel(spec, spec.reasoning_requirement.component_id, reasoningOption).replace(/[。；;，,]$/, "") : "没选"}。`,
+    `这道题已经提前算过答案：${task.validated ? "是" : "否"}。`,
   ];
   if (response.explanation && response.explanation.trim()) {
     evidence.push("自由文本说明已记录，仅作为辅助证据。");

@@ -1,14 +1,14 @@
 {
   "name": "知行检验 · Web 体验版",
   "short_name": "知行检验",
-  "description": "先改变条件，再预测、锁定、验证、诊断、修复、复测。4 学科 8 个离线迁移任务。",
+  "description": "4 个主题、8 道离线题。选一道题，先猜，再看答案。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#F4F0E7",
-  "theme_color": "#10211E",
+  "background_color": "#F2F2F7",
+  "theme_color": "#F2F2F7",
   "icons": [
     {
       "src": "./icons/icon-192.png",

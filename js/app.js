@@ -4,7 +4,7 @@ import { chartForComponent } from "./charts.js";
 
 const STORAGE_KEY = "zhixing.web.attempts.v1";
 const PACK_URL = new URL("../data/offline_pack.json", import.meta.url);
-const WEB_VERSION = "Web 体验版 1.0";
+const WEB_VERSION = "Web 体验版 1.2";
 const ANDROID_RELEASE_URL = "https://github.com/yeto0620/zhixing-check/releases/latest";
 let pack;
 let attempts = [];
@@ -59,16 +59,26 @@ const VARIABLE_LABELS = {
 };
 
 const ICONS = {
-  home: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2 12 4l8.5 7.2v8.3h-5.2v-5.2h-6.6v5.2H3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>`,
+  home: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.2c-1.9-1.3-4.3-1.8-7.5-1.3v12.3c3.2-.5 5.6 0 7.5 1.3 1.9-1.3 4.3-1.8 7.5-1.3V4.9c-3.2-.5-5.6 0-7.5 1.3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 6.2v12.3" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   map: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.6 8.6 4l6.8 2.6L20.5 4v13.4L15.4 20l-6.8-2.6L3.5 20z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8.6 4v13.4M15.4 6.6V20" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   history: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 12a7.8 7.8 0 1 0 2.4-5.6M4.2 4.6v4.8h4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 8v4.8l3.2 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>`,
   settings: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.1a3.9 3.9 0 1 0 0 7.8 3.9 3.9 0 0 0 0-7.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M19.4 13.8a7.5 7.5 0 0 0 0-3.6l1.6-1.2-1.9-3.3-1.9.8a7.2 7.2 0 0 0-3.1-1.8L13.7 3h-3.4l-.4 1.7a7.2 7.2 0 0 0-3.1 1.8l-1.9-.8-1.9 3.3 1.6 1.2a7.5 7.5 0 0 0 0 3.6l-1.6 1.2 1.9 3.3 1.9-.8a7.2 7.2 0 0 0 3.1 1.8L10.3 21h3.4l.4-1.7a7.2 7.2 0 0 0 3.1-1.8l1.9.8 1.9-3.3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`,
-  arrow: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 9 12l6.5 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  chevron: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  arrow: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 9 12l6.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  chevron: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  info: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11v5.2M12 7.7h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   lock: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="10" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 10V7.8a3.5 3.5 0 0 1 7 0V10" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   share: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6" cy="12" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="18" cy="18.5" r="2.3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m8.2 10.8 7.5-4.1M8.2 13.2l7.5 4.1" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>`,
   download: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8v11.3M7.7 11l4.3 4.3 4.3-4.3M4.5 20.2h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
   play: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z" fill="currentColor"/></svg>`,
+  check: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.2 12.4 4.4 4.3 9.2-9.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  sparkles: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 1.7 4.7 4.7 1.7-4.7 1.7L12 16.4l-1.7-4.7L5.6 10l4.7-1.7L12 3.6ZM18.4 15.2l.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8.8-2.1Z" fill="currentColor"/></svg>`,
+};
+
+const SUBJECT_ICONS = {
+  physics: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="1.3" fill="currentColor"/><ellipse cx="12" cy="12" rx="9" ry="3.7" fill="none" stroke="currentColor" stroke-width="1.5"/><ellipse cx="12" cy="12" rx="9" ry="3.7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.7" fill="none" stroke="currentColor" stroke-width="1.5" transform="rotate(120 12 12)"/></svg>`,
+  math: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M6.5 16c2.6-7.4 5.8-9.8 11.5-8.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  control: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 15.5c2.8-7.5 5-7.5 7.8 0s5 7.5 7.8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M3.5 20h17" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity=".35"/></svg>`,
+  economics: `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.2 5.2 19.8 18.8M19.8 5.2 4.2 18.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="m8.5 18.8 4-3.8M15.5 18.8l-4-3.8" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".45"/></svg>`,
 };
 
 function esc(value) {
@@ -86,22 +96,30 @@ function safeClass(value) {
 }
 
 function logoMark(size = 44) {
-  return `<svg class="brand-mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#FBF8F1" stroke="#10211E" stroke-width="3"/><path d="M19.5 32.5 28 41l17-19" fill="none" stroke="#B4563C" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43.5" cy="44.5" r="3" fill="#E28B63"/></svg>`;
+  return `<svg class="brand-mark" width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="15" fill="#007AFF"/><rect x="6.5" y="6.5" width="51" height="51" rx="12" fill="none" stroke="#FFFFFF" stroke-opacity=".18"/><path d="M18.5 33 28 42.5 46.5 22.5" fill="none" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="46.5" cy="45.5" r="3" fill="#FFFFFF" fill-opacity=".9"/></svg>`;
 }
 
-function orbitArt() {
-  return `<svg class="orbit-art" viewBox="0 0 180 180" aria-hidden="true">
-    <circle cx="92" cy="90" r="76" fill="#E8E1D4" opacity=".82"/>
-    <circle cx="92" cy="90" r="62" fill="none" stroke="#CFC7B8" stroke-width="2"/>
-    <circle cx="92" cy="90" r="45" fill="none" stroke="#D8D1C2" stroke-width="2"/>
-    <path d="M31 92h122M92 16v148M47 49l89 84M137 48 48 133" stroke="#D9D2C3" stroke-width="2"/>
-    <circle cx="92" cy="90" r="8" fill="#10211E"/>
-    <circle cx="64" cy="49" r="8" fill="#1C5C4E"/>
-    <circle cx="144" cy="78" r="8" fill="#B4563C"/>
-    <circle cx="91" cy="148" r="8" fill="#1C5C4E"/>
-    <circle cx="64" cy="49" r="20" fill="#D6E4DE" opacity=".45"/>
-    <circle cx="144" cy="78" r="20" fill="#F1E6DE" opacity=".85"/>
-  </svg>`;
+function subjectKey(conceptId) {
+  return {
+    "physics.newton_friction": "physics",
+    "math.calculus_extrema": "math",
+    "control.second_order_step": "control",
+    "economics.supply_demand": "economics",
+  }[conceptId] || "physics";
+}
+
+function subjectIcon(conceptId) {
+  return SUBJECT_ICONS[subjectKey(conceptId)] || SUBJECT_ICONS.physics;
+}
+
+function recommendedTask(caseItem) {
+  if (!caseItem) return null;
+  const primary = taskById(caseItem.primary_task_id);
+  const retest = taskById(caseItem.retest_task_id);
+  const primaryOk = latestAttempt(caseItem.primary_task_id)?.outcome === "secure";
+  const retestOk = latestAttempt(caseItem.retest_task_id)?.outcome === "secure";
+  if (primaryOk && retest && !retestOk) return retest;
+  return primary || retest;
 }
 
 function readAttempts() {
@@ -164,19 +182,19 @@ function outcomeTone(outcome) {
 
 function shortOutcome(outcome) {
   return {
-    secure: "当前情境已验证",
-    insufficient_evidence: "证据不足",
-    weak_reasoning: "答案正确但依据不充分",
-    procedural_error: "过程有偏差",
-    misconception: "发现具体误区",
-  }[outcome] || "验证结果";
+    secure: "答对了",
+    insufficient_evidence: "没选理由",
+    weak_reasoning: "理由不对",
+    procedural_error: "算错了",
+    misconception: "没想对",
+  }[outcome] || "做完了";
 }
 
 function statusLabel(attempt) {
-  if (attempt.outcome === "secure") return "已验证";
-  if (attempt.diagnosis?.status === "confirmed") return "重复证据";
-  if (attempt.diagnosis?.status === "insufficient") return "证据不足";
-  return "待复核假设";
+  if (attempt.outcome === "secure") return "已通过";
+  if (attempt.diagnosis?.status === "confirmed") return "需要再看";
+  if (attempt.diagnosis?.status === "insufficient") return "信息不够";
+  return "先记下";
 }
 
 function caseProgress(caseId) {
@@ -187,8 +205,8 @@ function caseProgress(caseId) {
   const primarySecure = primary?.outcome === "secure";
   const retestSecure = retest?.outcome === "secure";
   if (primarySecure && retestSecure) return { tone: "verified", label: "已完成" };
-  if (primarySecure) return { tone: "warn", label: "待复测" };
-  if (primary || retest) return { tone: "gap", label: "待修复" };
+  if (primarySecure) return { tone: "warn", label: "还有一题" };
+  if (primary || retest) return { tone: "gap", label: "继续" };
   return { tone: "none", label: "未开始" };
 }
 
@@ -251,12 +269,12 @@ function svgPlayIcon() {
 
 function navItem(active, key, href, label) {
   const classes = ["nav-item", active === key ? "active" : ""].join(" ").trim();
-  return `<a class="${classes}" href="${href}" ${active === key ? 'aria-current="page"' : ""}><span class="nav-icon">${ICONS[key]}</span><span>${label}</span></a>`;
+  return `<a class="${classes}" href="${href}" ${active === key ? 'aria-current="page"' : ""}><span class="nav-icon">${ICONS[key]}</span><span class="nav-label">${label}</span></a>`;
 }
 
 function bottomNav(active) {
   return [
-    navItem(active, "home", "#/", "检验"),
+    navItem(active, "home", "#/", "练习"),
     navItem(active, "map", "#/map", "地图"),
     navItem(active, "history", "#/history", "记录"),
     navItem(active, "settings", "#/settings", "设置"),
@@ -264,15 +282,15 @@ function bottomNav(active) {
 }
 
 function topbarBrand() {
-  return `<a class="brand" href="#/" aria-label="知行检验首页">${logoMark(42)}<span class="wordmark"><strong>知行检验</strong><small>ZHIXING CHECK</small></span></a><span class="top-chip">Web 体验版</span>`;
+  return `<a class="brand" href="#/" aria-label="知行检验首页">${logoMark(30)}<span class="wordmark"><strong>知行检验</strong></span></a><span class="offline-chip"><span class="status-dot"></span>离线</span>`;
 }
 
-function topbarTitle(title, chip = "离线缓存") {
-  return `<div class="page-heading"><h1 class="page-title">${esc(title)}</h1></div><span class="top-chip">${esc(chip)}</span>`;
+function topbarTitle(title) {
+  return `<div class="subheading"><h1 class="sub-title">${esc(title)}</h1></div>`;
 }
 
-function topbarSub(title, backTo, chip = "离线缓存") {
-  return `<a class="back-button" href="${backTo}" aria-label="返回">${ICONS.arrow}</a><div class="subheading"><h1 class="sub-title">${esc(title)}</h1></div><span class="top-chip">${esc(chip)}</span>`;
+function topbarSub(title, backTo, infoHref = "") {
+  return `<a class="back-button" href="${backTo}" aria-label="返回">${ICONS.arrow}</a><div class="subheading"><h1 class="sub-title">${esc(title)}</h1></div>${infoHref ? `<a class="nav-action" href="${infoHref}" aria-label="查看题目来源">${ICONS.info}</a>` : `<span class="topbar-spacer"></span>`}`;
 }
 
 function renderChrome(view) {
@@ -282,6 +300,7 @@ function renderChrome(view) {
   els.nav.hidden = !view.nav;
   els.action.innerHTML = view.action || "";
   els.action.hidden = !view.action;
+  els.shell.classList.toggle("with-nav", Boolean(view.nav));
   els.shell.classList.toggle("with-action", Boolean(view.action));
   document.title = view.title || "知行检验";
 }
@@ -315,7 +334,7 @@ function renderCurrent(options = {}) {
 function buildView(route) {
   switch (route.name) {
     case "case":
-      return viewCase(route.args[0]);
+      return viewCase(route.args[0], route.args[1]);
     case "plan":
       return viewPlan(route.args[0]);
     case "challenge":
@@ -339,108 +358,97 @@ function buildView(route) {
 }
 
 function viewHome() {
-  const cards = webCases().map(({ caseItem, concept }) => {
+  const entries = webCases();
+  const cards = entries.map(({ caseItem, concept }) => {
     const progress = caseProgress(caseItem.case_id);
-    const done = caseCompletedTasks(caseItem.case_id);
-    const primary = taskById(caseItem.primary_task_id);
-    const retest = taskById(caseItem.retest_task_id);
-    return `<a class="case-card" href="#/case/${encodeURIComponent(caseItem.case_id)}" data-testid="case-${caseItem.case_id}">
-      <div class="case-card-top"><span class="subject-tag">${esc(caseItem.subject)}</span><span class="status-pill ${progress.tone}">${esc(progress.label)}</span></div>
-      <h3 class="case-title">${esc(caseItem.title)}</h3>
-      <p class="case-desc">${esc(caseItem.description)}</p>
-      <div class="case-meta"><span>${esc(primary?.spec.challenge_label || "")}</span><span>→</span><span>${esc(retest?.spec.challenge_label || "")}</span><span class="meta-progress">${done}/2 已验证</span></div>
+    const key = subjectKey(caseItem.concept_id);
+    const next = recommendedTask(caseItem);
+    return `<a class="topic-row" href="#/challenge/${encodeURIComponent(next?.task_id || "")}" data-testid="case-${caseItem.case_id}">
+      <span class="topic-icon ${key}">${subjectIcon(caseItem.concept_id)}</span>
+      <span class="topic-copy"><span class="topic-title">${esc(caseItem.title)}</span><span class="topic-sub">${esc(caseItem.subject)}</span></span>
+      <span class="topic-trailing"><span class="topic-progress">${esc(progress.label)}</span>${ICONS.chevron}</span>
     </a>`;
   }).join("");
 
-  const wrong = attempts.filter((item) => item.outcome !== "secure" && item.misconceptionId).slice(0, 3);
-  const recent = attempts.slice(0, 2);
-  const progressBlock = attempts.length
-    ? `<section class="section">
-        <div class="section-head"><div><h2>继续刚才的检验</h2><p class="section-sub">条件证据会留在本机；换设备不会同步。</p></div><a class="quiet-link" href="#/map">看地图 ${ICONS.chevron}</a></div>
-        <div class="mini-stats">
-          <div><strong>${attempts.length}</strong><span>作答记录</span></div>
-          <div><strong>${attempts.filter((item) => item.outcome === "secure").length}</strong><span>已验证</span></div>
-          <div><strong>${new Set(attempts.filter((item) => item.misconceptionId).map((item) => item.misconceptionId)).size}</strong><span>待复核误区</span></div>
-        </div>
-        ${recent.map((item) => `<a class="recent-card" href="#/result/${encodeURIComponent(item.attemptId)}"><div><span class="status-pill ${outcomeTone(item.outcome)}">${esc(shortOutcome(item.outcome))}</span><span class="recent-date">${esc(formatDate(item.createdAt))}</span></div><strong>${esc(item.title)}</strong></a>`).join("")}
-      </section>`
-    : "";
-
-  const bugsBlock = wrong.length
-    ? `<section class="section">
-        <div class="section-head"><h2>待验证的认知漏洞</h2><a class="quiet-link" href="#/map">查看</a></div>
-        <p class="section-sub">记录的是条件，而不是掌握百分比</p>
-        <div class="misconception-list">${wrong.map((item) => `<div class="misconception-row"><span class="dot coral"></span><div><strong>${esc(item.outcomeLabel)}</strong><small>${esc(item.title)}</small></div></div>`).join("")}</div>
-      </section>`
-    : "";
+  const startEntry = entries.find(({ caseItem }) => caseCompletedTasks(caseItem.case_id) < 2) || entries[0];
+  const startTask = recommendedTask(startEntry?.caseItem);
+  const allDone = entries.length > 0 && entries.every(({ caseItem }) => caseCompletedTasks(caseItem.case_id) >= 2);
+  const ctaLabel = !startTask ? "开始练习" : allDone ? "再练一次" : attempts.length ? "继续练习" : "开始练习";
+  const latest = attempts[0];
+  const recent = latest ? `<section class="section">
+    <div class="section-head"><h2>继续</h2><a class="quiet-link" href="#/history">全部记录</a></div>
+    <a class="recent-row" href="#/result/${encodeURIComponent(latest.attemptId)}">
+      <span class="recent-dot ${outcomeTone(latest.outcome)}"></span>
+      <span class="recent-copy"><strong>${esc(latest.title)}</strong><span>${esc(shortOutcome(latest.outcome))} · ${esc(formatDate(latest.createdAt))}</span></span>
+      ${ICONS.chevron}
+    </a>
+  </section>` : "";
 
   return {
-    title: "知行检验 · 看懂，不等于会用",
+    title: "练习 · 知行检验",
     topbar: topbarBrand(),
     nav: bottomNav("home"),
     action: "",
-    body: `<section class="hero">
-      <div class="hero-copy">
-        <p class="kicker">AI 学习 · 迁移检验</p>
-        <h1 class="display">看懂，<br>不等于会用。</h1>
-        <p class="lead">不再只给你答案。先改变条件，再让你预测、操作、验证，看看知识是否真的能被你带走。</p>
-      </div>
-      <div class="hero-visual">${orbitArt()}</div>
+    body: `<section class="home-head">
+      <h1 class="large-title">练习</h1>
+      <p class="subhead">选一个主题，先猜，再看答案。</p>
     </section>
-    <button class="btn btn-primary btn-hero" type="button" data-action="scroll-cases">开始一次知识检验</button>
-    <div class="notice-card">
-      <div class="notice-title"><span class="dot coral"></span><strong>离线体验已就绪</strong></div>
-      <p>本网页使用 4 学科、8 个已通过确定性检查的缓存任务，<strong>不调用 AI 模型</strong>，也不把输入发到服务器。完整实时功能在 Android 客户端。</p>
-      <a class="quiet-link" href="#/settings">了解 Web 体验版 ${ICONS.chevron}</a>
-    </div>
-    ${progressBlock}
-    <section class="section" id="case-list">
-      <div class="section-head"><div><h2>选择刚刚看懂的材料</h2><p class="section-sub">先锁定预测，再看图形和独立结果。</p></div></div>
-      <div class="case-list">${cards}</div>
-    </section>
-    ${bugsBlock}
-    <footer class="page-footer">知行团队 · ${WEB_VERSION} · 2026</footer>`,
+    ${startTask ? `<a class="btn btn-primary btn-block home-cta" href="#/challenge/${encodeURIComponent(startTask.task_id)}" data-testid="start-practice">${ctaLabel}</a>` : ""}
+    ${recent}
+    <section class="section">
+      <div class="section-head"><h2>主题</h2></div>
+      <div class="topic-list">${cards}</div>
+    </section>`,
   };
 }
 
-function viewCase(caseId) {
+function viewCase(caseId, fromTaskId = "") {
   const item = caseById(caseId);
   if (!item) {
     return {
-      title: "案例未找到 · 知行检验",
-      topbar: topbarSub("案例未找到", "#/"),
+      title: "材料未找到 · 知行检验",
+      topbar: topbarSub("材料未找到", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>没有找到这个离线案例</h2><p>回到首页重新选择一个刚刚看懂的材料。</p><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>没有找到这份材料</h2><p>回到首页重新选一个主题。</p><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
   const knowledge = item.knowledge;
   const variables = Object.entries(knowledge.variables || {})
-    .map(([key, value]) => `<span class="variable-chip">${esc(VARIABLE_LABELS[key] || key)} <strong>${esc(displayVariable(value))}</strong></span>`)
+    .map(([key, value]) => `<div class="var-chip"><span>${esc(VARIABLE_LABELS[key] || key)}</span><strong>${esc(displayVariable(value))}</strong></div>`)
     .join("");
   const misconceptions = (knowledge.likely_misconceptions || [])
-    .map((item) => `<li><strong>${esc(item.label)}</strong><span>${esc(item.description)}</span></li>`)
+    .map((entry) => `<li><strong>${esc(entry.label)}</strong><span>${esc(entry.description)}</span></li>`)
     .join("");
-
+  const fromTask = fromTaskId ? taskById(fromTaskId) : null;
+  const ctaTask = fromTask || taskById(item.primary_task_id);
   return {
-    title: `${item.title} · 知行检验`,
-    topbar: topbarSub("确认知识", "#/"),
+    title: `${item.subject} · ${item.title}`,
+    topbar: topbarSub("题目来源", fromTaskId ? `#/challenge/${encodeURIComponent(fromTaskId)}` : "#/"),
     nav: "",
-    action: `<div class="action-note">离线案例为只读；确认后开始同一条检验路径。</div><a class="btn btn-primary" href="#/plan/${encodeURIComponent(item.case_id)}">确认并查看检验路径</a>`,
-    body: `<section class="page-intro">
-      <p class="kicker">${esc(item.subject)} · ${esc(knowledge.concept_name)}</p>
-      <h1 class="page-display">${esc(item.title)}</h1>
-      <p class="lead">系统先把材料理解为一张可检查的知识卡。离线演示为只读，避免现场识别误差干扰检验；实时模式可以修改条件和变量。</p>
+    action: ctaTask ? `<div class="action-note"></div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(ctaTask.task_id)}">${fromTaskId ? "回到这道题" : "开始练习"}</a>` : "",
+    body: `<section class="detail-head">
+      <p class="eyebrow">${esc(item.subject)}</p>
+      <h1 class="large-title">${esc(item.title)}</h1>
+      <p class="subhead">${esc(item.description)}</p>
     </section>
-    <article class="knowledge-card">
-      <div class="card-heading"><div><p class="eyebrow">知识卡</p><h2>${esc(knowledge.title)}</h2></div><span class="status-pill verified">已预检</span></div>
-      <div class="knowledge-section"><h3>已知条件</h3><ul class="plain-list">${(knowledge.known_conditions || []).map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>
-      <div class="knowledge-section"><h3>目标结论</h3><p>${esc(knowledge.target_conclusion)}</p></div>
-      <div class="knowledge-section"><h3>适用边界与隐含假设</h3><ul class="plain-list">${[...(knowledge.scope_conditions || []), ...(knowledge.implicit_assumptions || [])].map((text) => `<li>${esc(text)}</li>`).join("")}</ul></div>
-      <div class="knowledge-section"><h3>变量</h3><div class="chip-wrap">${variables || `<span class="muted">未抽取到数值变量</span>`}</div></div>
-      ${misconceptions ? `<div class="knowledge-section"><h3>可能需要在挑战中特别检验的误区</h3><ul class="misconception-candidates">${misconceptions}</ul></div>` : ""}
-    </article>
-    <p class="case-note">这一步不是答题。它只表示：系统愿意在生成挑战前，把条件及其边界摊开给你确认。</p>`,
+    <section class="card">
+      <h2 class="card-title">${esc(knowledge.title)}</h2>
+      <p class="body-text"><span class="muted">求：</span>${esc(knowledge.target_conclusion || "")}</p>
+    </section>
+    <section class="section">
+      <div class="section-head"><h2>已知条件</h2></div>
+      <ul class="condition-list-detail">${(knowledge.known_conditions || []).map((text) => `<li>${esc(text)}</li>`).join("")}</ul>
+    </section>
+    <details class="details">
+      <summary>条件、变量和容易混淆的地方</summary>
+      <div class="details-body">
+        <p class="body-text">${[...(knowledge.scope_conditions || []), ...(knowledge.implicit_assumptions || [])].map(esc).join(" ")}</p>
+        <div class="var-grid">${variables || `<span class="muted">没有数值变量</span>`}</div>
+        ${misconceptions ? `<ul class="hint-list">${misconceptions}</ul>` : ""}
+      </div>
+    </details>
+    <a class="quiet-link plan-link" href="#/plan/${encodeURIComponent(item.case_id)}">查看学习路径 ${ICONS.chevron}</a>`,
   };
 }
 
@@ -452,7 +460,7 @@ function viewPlan(caseId) {
       topbar: topbarSub("路径未找到", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>没有找到这个检验路径</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>没有找到这个练习路径</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
   const primary = taskById(item.primary_task_id);
@@ -463,10 +471,10 @@ function viewPlan(caseId) {
   const retestSecure = retestAttempt?.outcome === "secure";
 
   let recommended = primary;
-  let cta = "开始第一道挑战";
+  let cta = "开始第一题";
   if (primarySecure && !retestSecure && retest) {
     recommended = retest;
-    cta = "继续复测";
+    cta = "继续下一题";
   } else if (primarySecure && retestSecure && primary) {
     recommended = primary;
     cta = "再练一次";
@@ -475,31 +483,33 @@ function viewPlan(caseId) {
   const stepCard = (task, index, allowed) => {
     if (!task) return "";
     const attempt = latestAttempt(task.task_id);
-    const status = attempt?.outcome === "secure" ? "已验证" : attempt ? "待复核" : "未开始";
-    const tone = attempt?.outcome === "secure" ? "verified" : attempt ? "warn" : "none";
-    return `<article class="plan-step">
-      <div class="step-index">${String(index).padStart(2, "0")}</div>
-      <div class="step-body">
-        <div class="step-top"><span class="subject-tag">${esc(task.spec.challenge_label)}</span><span class="status-pill ${tone}">${status}</span></div>
-        <h2>${esc(task.spec.title)}</h2>
-        <p>${esc(task.spec.condition_label || task.spec.challenge_label)} · ${esc(task.spec.learning_objective || "")}</p>
-        ${allowed ? `<a class="quiet-link" href="#/challenge/${encodeURIComponent(task.task_id)}">进入本步 ${ICONS.chevron}</a>` : `<span class="locked-note">完成第一道后进入</span>`}
-      </div>
-    </article>`;
+    const done = attempt?.outcome === "secure";
+    const status = done ? "已通过" : attempt ? "继续" : "未开始";
+    return `<a class="path-row ${allowed ? "" : "disabled"} ${index === (retest === recommended ? 2 : 1) ? "current" : ""}" ${allowed ? `href="#/challenge/${encodeURIComponent(task.task_id)}"` : 'aria-disabled="true"'}>
+      <span class="path-index ${done ? "done" : ""}">${done ? ICONS.check : String(index)}</span>
+      <span class="path-copy">
+        <span class="path-title">${esc(task.spec.title)}</span>
+        <span class="path-sub">${esc(task.spec.challenge_label)} · ${esc(task.spec.condition_label || "")}</span>
+      </span>
+      <span class="path-status">${allowed ? status : "先做上一题"}</span>
+      ${allowed ? ICONS.chevron : ICONS.lock}
+    </a>`;
   };
 
   return {
-    title: "检验路径 · 知行检验",
-    topbar: topbarSub("检验路径", `#/case/${encodeURIComponent(item.case_id)}`),
+    title: "学习路径 · 知行检验",
+    topbar: topbarSub("学习路径", `#/case/${encodeURIComponent(item.case_id)}`),
     nav: "",
-    action: `<div class="action-note">先预测，锁定后才揭示受力图、函数图像、阶跃响应或供需曲线。</div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(recommended.task_id)}">${cta}</a>`,
-    body: `<section class="page-intro">
-      <p class="kicker">${esc(item.subject)}</p>
-      <h1 class="page-display">${esc(item.title)}</h1>
-      <p class="lead">${esc(item.description)}</p>
+    action: `<div class="action-note"></div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(recommended.task_id)}">${cta}</a>`,
+    body: `<section class="detail-head">
+      <p class="eyebrow">${esc(item.subject)}</p>
+      <h1 class="large-title">${esc(item.title)}</h1>
+      <p class="subhead">${esc(item.description)}</p>
     </section>
-    <div class="path-rule"><span class="dot verdigris"></span><span>先做适用条件变化，再用一个表现或情境复测；系统不把“记住上一题答案”当作迁移。</span></div>
-    <div class="plan-steps">${stepCard(primary, 1, true)}${stepCard(retest, 2, primarySecure)}</div>`,
+    <section class="section">
+      <div class="section-head"><h2>两步</h2></div>
+      <div class="path-list">${stepCard(primary, 1, true)}${stepCard(retest, 2, primarySecure)}</div>
+    </section>`,
   };
 }
 
@@ -652,43 +662,108 @@ function renderChallengeSection(component, task) {
   return "";
 }
 
+function problemCard(task) {
+  const brief = task.spec.components.find((component) => component.type === "text_brief");
+  const formula = task.spec.components.find((component) => component.type === "formula");
+  const controls = task.spec.components.find((component) => component.type === "parameter_sliders");
+  const paragraphs = (brief?.props?.paragraphs || []).map((paragraph) => `<p class="body-text">${esc(paragraph)}</p>`).join("");
+  const formulaBlock = formula?.props?.expression
+    ? `<div class="formula-box">${esc(formula.props.expression)}</div>`
+    : "";
+  let controlBlock = "";
+  if (controls) {
+    const rows = (controls.props?.parameters || []).map((param) => {
+      const value = Number(app.challenge?.controls[param.key] ?? param.default ?? param.min ?? 0);
+      const unit = param.unit ? ` ${esc(param.unit)}` : "";
+      return `<div class="range-row">
+        <div class="range-head"><label for="control-${esc(param.key)}">${esc(param.label)}</label><output data-control-output="${esc(param.key)}">${esc(format(value, 3))}${unit}</output></div>
+        <input class="range" id="control-${esc(param.key)}" type="range" min="${esc(param.min)}" max="${esc(param.max)}" step="${esc(param.step)}" value="${esc(value)}" data-control-key="${esc(param.key)}" aria-label="${esc(param.label)}" />
+      </div>`;
+    }).join("");
+    controlBlock = `<details class="details"><summary>调整条件</summary><div class="range-list">${rows}</div></details>`;
+  }
+  return `<section class="problem-card">
+    ${paragraphs}
+    ${formulaBlock}
+    ${controlBlock}
+  </section>`;
+}
+
+function answerField(task) {
+  const challenge = app.challenge;
+  const component = predictionComponent(task);
+  if (!component) return "";
+  if (component.type === "numeric_input") {
+    return `<label class="answer-field" for="prediction-input"><input id="prediction-input" type="number" inputmode="decimal" step="${esc(numericStep(component))}" placeholder="${esc(component.props?.placeholder || "输入数字")}" value="${esc(challenge.predictionText)}" aria-label="你的答案"/><span class="answer-unit">${esc(component.props?.unit || "")}</span></label>`;
+  }
+  const options = component.props?.options || [];
+  return `<div class="choice-group ${component.type === "direction_picker" ? "direction-choices" : ""}" role="radiogroup" aria-label="${esc(task.spec.prediction_requirement?.prompt || "你的答案")}">
+    ${options.map((option) => `<label class="choice ${component.type === "direction_picker" ? "direction-choice" : ""} ${challenge.prediction === option.id ? "selected" : ""}">
+      <input type="radio" name="prediction" value="${esc(option.id)}" ${challenge.prediction === option.id ? "checked" : ""} />
+      <span class="choice-mark"></span><span class="choice-text">${esc(option.label)}</span>
+    </label>`).join("")}
+  </div>`;
+}
+
+function reasonField(task) {
+  const challenge = app.challenge;
+  const component = reasoningComponent(task);
+  if (!component) return "";
+  return `<section class="answer-block">
+    <h2 class="answer-label">为什么这么想？</h2>
+    <div class="choice-group" role="radiogroup" aria-label="为什么这么想">
+      ${(component.props?.options || []).map((option) => `<label class="choice ${challenge.reasoningOption === option.id ? "selected" : ""}">
+        <input type="radio" name="reasoning" value="${esc(option.id)}" ${challenge.reasoningOption === option.id ? "checked" : ""} />
+        <span class="choice-mark"></span><span class="choice-text">${esc(option.label)}</span>
+      </label>`).join("")}
+    </div>
+  </section>`;
+}
+
+function explanationField(task) {
+  const component = task.spec.components.find((entry) => entry.type === "explanation");
+  if (!component) return "";
+  return `<details class="details"><summary>再补一句（可选）</summary><textarea id="explanation-input" class="text-area" rows="3" placeholder="想到什么就写什么">${esc(app.challenge?.explanation || "")}</textarea></details>`;
+}
+
 function viewChallenge(taskId) {
   const task = taskById(taskId);
   const challenge = ensureChallenge(taskId);
   if (!task || !challenge) {
     return {
-      title: "挑战未找到 · 知行检验",
-      topbar: topbarSub("挑战未找到", "#/"),
+      title: "任务未找到 · 知行检验",
+      topbar: topbarSub("未找到", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>没有找到这个任务</h2><p>它可能不在当前离线演示包中。</p><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>没有找到这道题</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
-  const item = caseForTask(task);
-  const sections = task.spec.components.map((component) => renderChallengeSection(component, task)).join("");
-  const locked = challenge.locked;
-  const note = locked ? "参数已冻结。查看图形后提交验证。" : "先填写预测并选择依据，再锁定；锁定后参数冻结。";
-  const button = locked
-    ? `<button class="btn btn-primary" type="button" data-action="submit-challenge" data-testid="challenge-submit">提交验证</button>`
-    : `<button class="btn btn-primary" type="button" data-action="lock-challenge" data-testid="challenge-lock">锁定预测</button>`;
+  const prompt = task.spec.prediction_requirement?.prompt || task.spec.title;
+  const infoHref = `#/case/${encodeURIComponent(task.case_id)}/${encodeURIComponent(task.task_id)}`;
   return {
     title: `${task.spec.title} · 知行检验`,
-    topbar: topbarSub("挑战", `#/plan/${encodeURIComponent(task.case_id)}`),
+    topbar: topbarSub(task.spec.subject || "做题", "#/", infoHref),
     nav: "",
-    action: `<div class="action-note">${note}</div>${button}`,
-    body: `<section class="challenge-intro">
-      <p class="kicker">${esc(task.spec.challenge_label)} · ${esc(task.spec.concept_name)}</p>
-      <h1 class="challenge-title">${esc(task.spec.title)}</h1>
-      <div class="challenge-progress"><span class="progress-step ${locked ? "done" : "active"}">01 预测与依据</span><span class="progress-line"></span><span class="progress-step ${locked ? "active" : ""}">02 锁定后验证</span></div>
+    action: `<div class="action-note"></div><button class="btn btn-primary" type="button" data-action="reveal-answer" data-testid="challenge-reveal">看答案</button>`,
+    body: `<section class="challenge-head">
+      <p class="eyebrow">${esc(task.spec.challenge_label || task.spec.concept_name)}</p>
+      <h1 class="large-title">${esc(prompt)}</h1>
     </section>
-    ${item ? `<div class="challenge-meta">离线缓存 · ${esc(item.subject)}${task.spec.condition_label ? ` · ${esc(task.spec.condition_label)}` : ""}</div>` : ""}
-    <div class="challenge-sections" ${locked ? 'data-revealed="true"' : ""}>
-      ${sections}
-    </div>`,
+    ${problemCard(task)}
+    <section class="answer-card">
+      ${answerField(task)}
+      ${reasonField(task)}
+      ${explanationField(task)}
+    </section>`,
   };
 }
 
 function lockChallenge() {
+  // Kept for older cached pages; the current one-step flow calls revealAnswer.
+  revealAnswer();
+}
+
+function revealAnswer() {
   const challenge = app.challenge;
   if (!challenge) return;
   const task = challenge.task;
@@ -697,21 +772,15 @@ function lockChallenge() {
     ? challenge.prediction !== null && challenge.prediction !== undefined && Number.isFinite(Number(challenge.prediction))
     : challenge.prediction !== null && challenge.prediction !== undefined && challenge.prediction !== "";
   if (!hasPrediction) {
-    toast("请先填写你的预测，再锁定。");
+    toast("先填一个答案。");
     return;
   }
   if (!challenge.reasoningOption) {
-    toast("请先选择你的依据，再锁定。");
+    toast("选一个理由。");
     return;
   }
   challenge.locked = true;
-  renderCurrent();
-  window.requestAnimationFrame(() => {
-    const firstChart = els.view.querySelector(".chart-card");
-    if (firstChart) {
-      window.requestAnimationFrame(() => firstChart.scrollIntoView({ behavior: "smooth", block: "start" }));
-    }
-  });
+  submitChallenge();
 }
 
 function submitChallenge() {
@@ -762,13 +831,10 @@ function findAttempt(attemptId) {
 
 function resultAction(attempt) {
   const next = attempt.nextTaskId ? taskById(attempt.nextTaskId) : null;
-  if (attempt.outcome === "secure") {
-    if (next) {
-      return `<div class="action-note">换一个表现或情境再检验。</div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">继续换情境</a>`;
-    }
-    return `<div class="action-note">这张条件证据已经记下。</div><a class="btn btn-primary" href="#/map/${encodeURIComponent(attempt.conceptId)}">回到地图</a>`;
+  if (next) {
+    return `<a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">再来一题</a>`;
   }
-  return `<div class="action-note">先看看这次预测、依据和独立结果之间的关系。</div><a class="btn btn-primary" href="#/diagnosis/${encodeURIComponent(attempt.attemptId)}">查看认知诊断</a>`;
+  return `<a class="btn btn-primary" href="#/">回到首页</a>`;
 }
 
 function viewResult(attemptId) {
@@ -776,98 +842,105 @@ function viewResult(attemptId) {
   if (!attempt) {
     return {
       title: "结果未找到 · 知行检验",
-      topbar: topbarSub("结果未找到", "#/"),
+      topbar: topbarSub("结果", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>这条结果不在本机记录里</h2><p>它可能是在另一个浏览器或清除记录之前生成的。</p><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>这条结果不在了</h2><p>可能是在另一个浏览器或清除记录之前生成的。</p><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
   const task = taskById(attempt.taskId);
   const outcome = attempt.outcome;
-  const afterVerifyCharts = task
-    ? task.spec.components
-        .filter((component) => chartTypes.has(component.type) && component.visibility === "after_verify")
-        .map((component) => renderChartCard(component, task, attempt.controls))
-        .join("")
+  const secure = outcome === "secure";
+  const charts = task
+    ? task.spec.components.filter((component) => chartTypes.has(component.type)).map((component) => renderChartCard(component, task, attempt.controls)).join("")
     : "";
-  const tone = outcomeTone(outcome);
-  const title = outcome === "secure" ? "当前情境已验证" : attempt.outcomeLabel;
-  const next = attempt.nextTaskId ? taskById(attempt.nextTaskId) : null;
-
+  const headline = secure
+    ? "答对了"
+    : outcome === "insufficient_evidence"
+      ? "还差一个理由"
+      : outcome === "procedural_error"
+        ? "思路对，算错了"
+        : "差一点";
+  const subhead = secure ? "换个条件，再试一次。" : "看看哪里没想对，再试一题。";
+  const repair = attempt.repair || {};
   return {
-    title: `${title} · 知行检验`,
-    topbar: topbarSub("验证结果", `#/plan/${encodeURIComponent(attempt.caseId)}`),
+    title: `${headline} · 知行检验`,
+    topbar: topbarSub("结果", "#/"),
     nav: "",
     action: resultAction(attempt),
-    body: `<section class="result-intro">
-      <div class="chip-row"><span class="status-pill ${tone}">${esc(shortOutcome(outcome))}</span><span class="status-pill neutral">独立检查器</span></div>
-      <h1 class="page-display">${esc(title)}</h1>
-      <p class="lead">${esc(attempt.outcomeMessage)}</p>
+    body: `<section class="result-head">
+      <div class="result-mark ${secure ? "good" : "try"}">${secure ? ICONS.check : ICONS.sparkles}</div>
+      <p class="eyebrow">${esc(attempt.subject || "")}${attempt.challengeLabel ? ` · ${esc(attempt.challengeLabel)}` : ""}</p>
+      <h1 class="large-title">${headline}</h1>
+      <p class="subhead">${subhead}</p>
     </section>
-    ${afterVerifyCharts}
     <section class="compare-card">
-      <div class="compare-grid">
-        <div><span>你的预测</span><strong>${esc(attempt.userDisplay)}</strong></div>
-        <div><span>独立检查器期望</span><strong>${esc(attempt.expectedDisplay)}</strong></div>
-      </div>
-      <div class="truth-list">${(attempt.truthDisplay || []).map((row) => `<div class="truth-row"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>`).join("")}</div>
-      <div class="verification-note"><span class="dot ${tone === "verified" ? "verdigris" : "coral"}"></span><span>${esc(attempt.verificationNote || "预测与依据由离线确定性检查器校验；不是模型判断。")}</span></div>
+      <div class="compare-row"><span>你的答案</span><strong>${esc(attempt.userDisplay)}</strong></div>
+      <div class="compare-row correct"><span>正确答案</span><strong>${esc(attempt.expectedDisplay)}</strong></div>
     </section>
-    <section class="result-diagnosis">
-      <div class="section-head"><h2>本次证据</h2><span class="status-pill ${tone}">${esc(statusLabel(attempt))}</span></div>
-      <p>${esc(attempt.outcomeLabel)}</p>
-      <p class="subtle">${esc(attempt.diagnosis?.misconceptionId ? "这次结果只作为待复核假设；重复出现才会成为更多证据。" : (outcome === "secure" ? "一次成功只说明这个条件下的一次证据。" : "系统不会用一个标签替代下次验证。"))}</p>
-    </section>
-    <div class="result-secondary">
-      <a class="btn btn-secondary" href="#/diagnosis/${encodeURIComponent(attemptId)}">查看认知诊断</a>
-      ${next && outcome !== "secure" ? `<a class="btn btn-secondary" href="#/challenge/${encodeURIComponent(next.task_id)}">直接复测</a>` : `<a class="btn btn-secondary" href="#/map/${encodeURIComponent(attempt.conceptId)}">回到地图</a>`}
+    ${charts}
+    ${!secure && repair.title ? `<section class="explain-card">
+      <h2 class="card-title">${esc(repair.title)}</h2>
+      <p class="body-text">${esc(repair.microExplanation || attempt.outcomeMessage || "")}</p>
+    </section>` : ""}
+    <div class="result-links">
+      <a class="quiet-link" href="#/diagnosis/${encodeURIComponent(attemptId)}">看详细解释 ${ICONS.chevron}</a>
     </div>`,
   };
+}
+
+function plainResultText(attempt) {
+  return {
+    secure: "这题答对了。换个条件，再试一次。",
+    weak_reasoning: "答案对了，但理由还没对上。",
+    procedural_error: "思路对，计算或代入差了一点。",
+    misconception: "答案和理由都偏了，看看问题出在哪。",
+    insufficient_evidence: "没选理由，暂时看不出哪里没懂。",
+  }[attempt.outcome] || "";
 }
 
 function viewDiagnosis(attemptId) {
   const attempt = findAttempt(attemptId);
   if (!attempt) {
     return {
-      title: "诊断未找到 · 知行检验",
-      topbar: topbarSub("诊断未找到", "#/"),
+      title: "解释未找到 · 知行检验",
+      topbar: topbarSub("解释", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>没有找到这条诊断</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>没有找到这条作答</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
-  const tone = outcomeTone(attempt.outcome);
-  const isSecure = attempt.outcome === "secure";
-  const title = isSecure ? "这一步，<br>你把它带走了。" : attempt.outcome === "insufficient_evidence" ? "先别急着下结论，<br>把依据补齐。" : "不是“你不会”，<br>是“这里还没带走”。";
+  const secure = attempt.outcome === "secure";
   const next = attempt.nextTaskId ? taskById(attempt.nextTaskId) : null;
-  const action = isSecure
-    ? (next ? `<a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">继续换情境</a>` : `<a class="btn btn-primary" href="#/map/${encodeURIComponent(attempt.conceptId)}">回到地图</a>`)
-    : `<a class="btn btn-primary" href="#/repair/${encodeURIComponent(attemptId)}">查看针对性修复</a>`;
+  const action = secure
+    ? (next ? `<div class="action-note"></div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">再来一题</a>` : "")
+    : `<div class="action-note"></div><a class="btn btn-primary" href="#/repair/${encodeURIComponent(attemptId)}">看怎么补</a>`;
   return {
-    title: "认知诊断 · 知行检验",
-    topbar: topbarSub("认知诊断", `#/result/${encodeURIComponent(attemptId)}`),
+    title: "详细解释 · 知行检验",
+    topbar: topbarSub("详细解释", `#/result/${encodeURIComponent(attemptId)}`),
     nav: "",
-    action: `<div class="action-note">${isSecure ? "不是永久标签，只是一条已验证的条件证据。" : "先修复条件边界，再用一个陌生情境复测。"}</div>${action}`,
-    body: `<section class="diagnosis-intro">
-      <div class="chip-row"><span class="status-pill ${tone}">${esc(shortOutcome(attempt.outcome))}</span><span class="status-pill neutral">${esc(statusLabel(attempt))}</span></div>
-      <h1 class="page-display">${title}</h1>
-      <p class="lead">${esc(attempt.outcomeMessage)}</p>
+    action,
+    body: `<section class="detail-head">
+      <p class="eyebrow">${esc(attempt.subject || "")} · ${esc(shortOutcome(attempt.outcome))}</p>
+      <h1 class="large-title">${secure ? "再看一眼" : "哪里没想对"}</h1>
+      <p class="subhead">${esc(plainResultText(attempt))}</p>
     </section>
-    <section class="diagnosis-card">
-      <div class="card-heading"><div><h2>诊断假设</h2><p class="card-sub">${attempt.diagnosis?.misconceptionId ? "错误认知线索 · 只作为可修订假设" : (isSecure ? "独立检查器与你的预测、依据一致" : "本次结果还需要更多证据")}</p></div><span class="evidence-number">第 ${esc(attempt.diagnosis?.evidenceCount || 1)} 条证据</span></div>
-      <h2 class="diagnosis-label">${esc(attempt.outcomeLabel)}</h2>
-      <div class="chip-row"><span class="soft-chip">预测：${esc(attempt.userDisplay)}</span><span class="soft-chip green">独立结果：${esc(attempt.expectedDisplay)}</span></div>
+    <section class="compare-card">
+      <div class="compare-row"><span>你的答案</span><strong>${esc(attempt.userDisplay)}</strong></div>
+      <div class="compare-row correct"><span>正确答案</span><strong>${esc(attempt.expectedDisplay)}</strong></div>
     </section>
-    <section class="evidence-section">
-      <h2>证据链</h2>
-      <div class="evidence-card">${(attempt.diagnosis?.evidence || []).map((line, index) => `<div class="evidence-row"><span class="evidence-index">${String(index + 1).padStart(2, "0")}</span><p>${esc(line)}</p></div>`).join("")}</div>
-    </section>
-    <p class="boundary-note">证据边界：一次错误不被视为永久性认知缺陷；重复出现也要允许你质疑、修订。系统不会给出没有来源的掌握百分比。</p>
-    <section class="next-step-card">
-      <p class="eyebrow">下一步建议</p>
-      <h2>${esc(attempt.repair?.title || "回到关系本身")}</h2>
-      <p>${esc(attempt.repair?.microExplanation || "")}</p>
-    </section>`,
+    ${attempt.diagnosis?.label && !secure ? `<section class="card">
+      <h2 class="card-title">可能卡在这里</h2>
+      <p class="body-text">${esc(attempt.diagnosis.label)}</p>
+    </section>` : ""}
+    <details class="details">
+      <summary>算一算</summary>
+      <div class="detail-list">${(attempt.truthDisplay || []).map((row) => `<div class="detail-row"><span>${esc(row.label)}</span><strong>${esc(row.value)}</strong></div>`).join("")}</div>
+    </details>
+    <details class="details">
+      <summary>这次是怎么判断的</summary>
+      <div class="evidence-lines">${(attempt.diagnosis?.evidence || []).map((line) => `<p>${esc(line)}</p>`).join("")}</div>
+    </details>`,
   };
 }
 
@@ -875,32 +948,34 @@ function viewRepair(attemptId) {
   const attempt = findAttempt(attemptId);
   if (!attempt) {
     return {
-      title: "修复未找到 · 知行检验",
-      topbar: topbarSub("修复未找到", "#/"),
+      title: "补充未找到 · 知行检验",
+      topbar: topbarSub("补充", "#/"),
       nav: "",
       action: "",
-      body: `<div class="empty-state"><h2>没有找到这条修复</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
+      body: `<div class="empty-state"><h2>没有找到这条作答</h2><a class="btn btn-primary" href="#/">回到首页</a></div>`,
     };
   }
   const next = attempt.nextTaskId ? taskById(attempt.nextTaskId) : null;
   const repair = attempt.repair || {};
+  const action = next
+    ? `<div class="action-note"></div><a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">再来一题</a>`
+    : `<div class="action-note"></div><a class="btn btn-primary" href="#/">回到首页</a>`;
   return {
-    title: "针对性修复 · 知行检验",
-    topbar: topbarSub("针对性修复", `#/diagnosis/${encodeURIComponent(attemptId)}`),
+    title: "补一下 · 知行检验",
+    topbar: topbarSub("补一下", `#/diagnosis/${encodeURIComponent(attemptId)}`),
     nav: "",
-    action: `<div class="action-note">读完后换一个不同表现的任务，再检验自己是否真的能迁移。</div>${next ? `<a class="btn btn-primary" href="#/challenge/${encodeURIComponent(next.task_id)}">立即复测</a>` : `<a class="btn btn-primary" href="#/map/${encodeURIComponent(attempt.conceptId)}">回到地图</a>`}`,
-    body: `<section class="page-intro">
-      <p class="kicker">最短修复 · ${esc(attempt.title)}</p>
-      <h1 class="page-display">${esc(repair.title || "回到关系本身")}</h1>
-      <p class="lead">${esc(repair.microExplanation || "")}</p>
+    action,
+    body: `<section class="detail-head">
+      <p class="eyebrow">${esc(attempt.subject || "")}</p>
+      <h1 class="large-title">${esc(repair.title || "再看看这一步")}</h1>
+      <p class="subhead">${esc(repair.microExplanation || "")}</p>
     </section>
-    <div class="repair-grid">
-      <article class="repair-card"><span class="repair-label">关键条件</span><p>${esc(repair.keyCondition || "")}</p></article>
-      <article class="repair-card"><span class="repair-label">对照</span><p>${esc(repair.contrast || "")}</p></article>
-      <article class="repair-card"><span class="repair-label">反例</span><p>${esc(repair.counterexample || "")}</p></article>
-      <article class="repair-card"><span class="repair-label">追问</span><p>${esc(repair.followupQuestion || "")}</p></article>
-    </div>
-    ${next ? "" : `<p class="case-note">这是一条离线复测路径的终点。回到地图，看看其他条件是否也留下了证据。</p>`}`,
+    <section class="takeaway-list">
+      <div class="takeaway-row"><h2>关键条件</h2><p>${esc(repair.keyCondition || "")}</p></div>
+      <div class="takeaway-row"><h2>对照</h2><p>${esc(repair.contrast || "")}</p></div>
+      <div class="takeaway-row"><h2>反例</h2><p>${esc(repair.counterexample || "")}</p></div>
+      <div class="takeaway-row"><h2>想一想</h2><p>${esc(repair.followupQuestion || "")}</p></div>
+    </section>`,
   };
 }
 
@@ -916,84 +991,95 @@ function orbitPositions(count) {
 
 function conceptTabs(activeId) {
   return webCases().map(({ concept, caseItem }) => {
-    const active = concept === pack.concepts[activeId];
-    return `<a class="map-tab ${active ? "active" : ""}" href="#/map/${encodeURIComponent(caseItem.concept_id)}">${esc(concept.short_name)}</a>`;
+    const active = caseItem.concept_id === activeId;
+    return `<a class="segment ${active ? "active" : ""}" href="#/map/${encodeURIComponent(caseItem.concept_id)}" role="tab" aria-selected="${active}">${esc(concept.short_name)}</a>`;
   }).join("");
 }
 
 function viewMap() {
-  const conceptId = app.mapConceptId || webCases()[0]?.concept.concept_id;
+  const conceptId = app.mapConceptId || webCases()[0]?.caseItem.concept_id;
   const caseEntry = webCases().find(({ caseItem }) => caseItem.concept_id === conceptId) || webCases()[0];
+  if (!caseEntry) {
+    return { title: "地图 · 知行检验", topbar: topbarBrand(), nav: bottomNav("map"), action: "", body: `<div class="empty-state"><h2>还没有地图</h2></div>` };
+  }
   const concept = caseEntry.concept;
-  const conceptName = caseEntry.caseItem.concept_id;
-  const conditions = concept.conditions || [];
-  const positions = orbitPositions(conditions.length);
-  const lines = positions.map((point) => `<line x1="50" y1="50" x2="${point.x.toFixed(2)}" y2="${point.y.toFixed(2)}" stroke="#D8D2C2" stroke-width="1.2" vector-effect="non-scaling-stroke" />`).join("");
-  const nodes = conditions.map((condition, index) => {
-    const status = attemptsForCondition(conceptId, condition.key);
-    const latest = status[0];
+  const availableKeys = new Set(
+    pack.tasks.filter((task) => task.spec.concept_id === conceptId).map((task) => task.spec.condition_key),
+  );
+  const conditions = (concept.conditions || []).filter((condition) => availableKeys.has(condition.key));
+  const summary = conditions.map((condition) => {
+    const items = attemptsForCondition(conceptId, condition.key);
+    const latest = items[0];
     const tone = !latest ? "none" : latest.outcome === "secure" ? "verified" : latest.outcome === "insufficient_evidence" ? "insufficient" : "gap";
-    const label = !latest ? "尚无证据" : latest.outcome === "secure" ? "已验证" : latest.outcome === "insufficient_evidence" ? "证据不足" : "漏洞";
-    const selected = app.mapConditionKey === condition.key;
-    const pos = positions[index];
-    return `<button type="button" class="orbit-node ${tone} ${selected ? "selected" : ""}" style="left:${pos.x.toFixed(2)}%;top:${pos.y.toFixed(2)}%" data-action="select-condition" data-condition="${esc(condition.key)}" aria-pressed="${selected}">
-      <span class="orbit-dot"></span><span class="orbit-label">${esc(condition.label)}</span><span class="orbit-status">${label}${status.length ? ` · ${status.length}` : ""}</span>
-    </button>`;
-  }).join("");
-  const selectedCondition = conditions.find((condition) => condition.key === app.mapConditionKey) || null;
-  const selectedAttempts = selectedCondition ? attemptsForCondition(conceptId, selectedCondition.key) : [];
-  const countAll = attempts.filter((item) => item.conceptId === conceptId).length;
-
+    const label = !latest ? "还没做" : latest.outcome === "secure" ? "会了" : latest.outcome === "insufficient_evidence" ? "还差一句" : "再练";
+    return { condition, items, latest, tone, label };
+  });
+  const done = summary.filter((row) => row.latest?.outcome === "secure").length;
+  const pending = summary.length - done;
+  const preferred = app.mapConditionKey ? summary.find((row) => row.condition.key === app.mapConditionKey) : null;
+  const recent = summary
+    .filter((row) => row.items.length)
+    .sort((a, b) => String(b.items[0]?.createdAt || "").localeCompare(String(a.items[0]?.createdAt || "")))[0];
+  const selected = preferred || recent || summary[0];
+  const selectedAttempts = selected?.items || [];
   return {
-    title: "知识失效地图 · 知行检验",
-    topbar: topbarTitle("知识失效地图"),
+    title: "地图 · 知行检验",
+    topbar: topbarBrand(),
     nav: bottomNav("map"),
     action: "",
-    body: `<section class="page-intro map-intro">
-      <h1 class="page-display">记录的是：<br>哪个知识，在哪种条件下，<br>还没有成功运用。</h1>
-      <p class="lead">每个节点都对应作答证据。一次错误只是假设，重复出现也只是更多证据，不是永久标签。</p>
+    body: `<section class="home-head">
+      <h1 class="large-title">地图</h1>
+      <p class="subhead">哪些会了，哪些还要再练。</p>
     </section>
-    <div class="map-tabs" role="tablist" aria-label="学科">${conceptTabs(conceptId)}</div>
-    <section class="map-summary">
-      <div><p class="eyebrow">${esc(caseEntry.caseItem.subject)}</p><h2>${esc(concept.name)}</h2></div>
-      <span class="section-note">${countAll} 条作答证据</span>
+    <div class="segmented" role="tablist" aria-label="学科">${conceptTabs(conceptId)}</div>
+    <section class="map-summary-card">
+      <p class="eyebrow">${esc(caseEntry.caseItem.subject)}</p>
+      <h2>${esc(concept.name)}</h2>
+      <p class="map-count">会了 ${done} 个条件${pending ? `，还要练 ${pending} 个` : "。"}</p>
     </section>
-    <section class="map-panel">
-      <div class="orbit-map" aria-label="${esc(concept.name)}条件地图">
-        <svg class="orbit-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${lines}</svg>
-        <div class="orbit-center"><strong>${esc(concept.short_name)}</strong><span>知识</span></div>
-        ${nodes}
+    <section class="section">
+      <div class="condition-list">
+        ${summary.map((row) => `<button class="condition-row ${row.tone} ${selected?.condition.key === row.condition.key ? "selected" : ""}" type="button" data-action="select-condition" data-condition="${esc(row.condition.key)}" aria-pressed="${selected?.condition.key === row.condition.key}">
+          <span class="condition-mark">${row.latest?.outcome === "secure" ? ICONS.check : ""}</span>
+          <span class="condition-copy"><span class="condition-title">${esc(row.condition.label)}</span><span class="condition-sub">${esc(row.label)}${row.items.length ? ` · 做过 ${row.items.length} 次` : ""}</span></span>
+          ${ICONS.chevron}
+        </button>`).join("")}
       </div>
-      <p class="orbit-help">点击任一条件节点，查看关联的作答证据。</p>
     </section>
-    <section class="condition-detail">
-      ${selectedCondition
-        ? `<div class="section-head"><div><p class="eyebrow">${esc(selectedCondition.label)}</p><h2>${esc(selectedCondition.description || "")}</h2></div><span class="section-note">${selectedAttempts.length} 条</span></div>
-          ${selectedAttempts.length
-            ? `<div class="evidence-attempts">${selectedAttempts.map((item) => `<a class="attempt-row" href="#/result/${encodeURIComponent(item.attemptId)}"><span class="status-pill ${outcomeTone(item.outcome)}">${esc(shortOutcome(item.outcome))}</span><div><strong>${esc(item.title)}</strong><small>${esc(formatDate(item.createdAt))} · 预测 ${esc(item.userDisplay)} · 结果 ${esc(item.expectedDisplay)}</small></div>${ICONS.chevron}</a>`).join("")}</div>`
-            : `<div class="empty-inline">这个条件还没有证据。回到首页，从对应任务开始。</div>`}`
-        : `<div class="empty-inline">点击任一条件节点，查看关联的作答证据。</div>`}
-    </section>`,
+    ${selected ? `<section class="section condition-detail">
+      <div class="section-head"><h2>${esc(selected.condition.label)}</h2><span class="section-note">${selectedAttempts.length} 次</span></div>
+      <p class="subhead">${esc(selected.condition.description || "")}</p>
+      ${selectedAttempts.length
+        ? `<div class="attempt-list">${selectedAttempts.map((item) => `<a class="attempt-row" href="#/result/${encodeURIComponent(item.attemptId)}">
+          <span class="attempt-status ${outcomeTone(item.outcome)}">${esc(shortOutcome(item.outcome))}</span>
+          <span class="attempt-copy"><strong>${esc(item.title)}</strong><span>${esc(formatDate(item.createdAt))} · 你的答案 ${esc(item.userDisplay)}，正确答案 ${esc(item.expectedDisplay)}</span></span>
+          ${ICONS.chevron}
+        </a>`).join("")}</div>`
+        : `<div class="empty-inline">这个条件还没做过。</div>`}
+    </section>` : ""}`,
   };
 }
 
 function viewHistory() {
   const list = attempts.length
-    ? `<div class="history-list">${attempts.map((item) => `<a class="history-item" href="#/result/${encodeURIComponent(item.attemptId)}">
-        <div class="history-meta"><span class="status-pill ${outcomeTone(item.outcome)}">${esc(shortOutcome(item.outcome))}</span><span>${esc(formatDate(item.createdAt))}</span></div>
-        <h2>${esc(item.title)}</h2>
-        <p>预测 ${esc(item.userDisplay)} → 独立结果 ${esc(item.expectedDisplay)}</p>
-        <div class="history-foot"><span>${esc(item.challengeLabel || "")}</span><span>${esc(item.conceptName || "")}</span>${ICONS.chevron}</div>
+    ? `<div class="attempt-list">${attempts.map((item) => `<a class="attempt-row" href="#/result/${encodeURIComponent(item.attemptId)}">
+        <span class="attempt-status ${outcomeTone(item.outcome)}">${esc(shortOutcome(item.outcome))}</span>
+        <span class="attempt-copy"><strong>${esc(item.title)}</strong><span>你的答案 ${esc(item.userDisplay)}，正确答案 ${esc(item.expectedDisplay)}</span><span>${esc(formatDate(item.createdAt))}${item.challengeLabel ? ` · ${esc(item.challengeLabel)}` : ""}</span></span>
+        ${ICONS.chevron}
       </a>`).join("")}</div>`
-    : `<div class="empty-state"><p class="eyebrow">还没有记录</p><h2>先做一次检验，看看你在哪个条件下还没有带走。</h2><p>预测、依据、诊断与时间会记在本机浏览器里；清除记录后无法恢复。</p><a class="btn btn-primary" href="#/">开始一次知识检验</a></div>`;
+    : `<div class="empty-state">
+        <h2>还没有做过题</h2>
+        <p>做过的题会保存在这台设备上。</p>
+        <a class="btn btn-primary" href="#/">开始练习</a>
+      </div>`;
   return {
-    title: "学习记录 · 知行检验",
-    topbar: topbarTitle("学习记录"),
+    title: "记录 · 知行检验",
+    topbar: topbarBrand(),
     nav: bottomNav("history"),
     action: "",
-    body: `<section class="page-intro">
-      <h1 class="page-display">每一次预测，<br>都留下一条证据。</h1>
-      <p class="lead">本页记录只保存在当前浏览器。这里不显示没有来源的掌握百分比。</p>
+    body: `<section class="home-head">
+      <h1 class="large-title">记录</h1>
+      <p class="subhead">做过的题都在这儿。</p>
     </section>
     ${list}`,
   };
@@ -1001,56 +1087,60 @@ function viewHistory() {
 
 function viewSettings() {
   const installButton = installPrompt
-    ? `<button class="settings-action" type="button" data-action="install" data-testid="install-pwa">${ICONS.download}<span>安装到主屏幕</span></button>`
+    ? `<button class="settings-action" type="button" data-action="install" data-testid="install-pwa">${ICONS.download}<span>添加到主屏幕</span></button>`
     : "";
   return {
     title: "设置 · 知行检验",
-    topbar: topbarTitle("设置"),
+    topbar: topbarBrand(),
     nav: bottomNav("settings"),
     action: "",
-    body: `<section class="page-intro">
-      <h1 class="page-display">这里是 Web 体验版。</h1>
-      <p class="lead">它把完整 Android 产品中的离线迁移闭环搬到浏览器：4 学科、8 个缓存任务、确定性检查与条件级记录。它不调用模型，也不连接后端。</p>
+    body: `<section class="home-head">
+      <h1 class="large-title">设置</h1>
+      <p class="subhead">离线体验版，随时可以开始。</p>
     </section>
     <section class="settings-section">
-      <h2>本机数据</h2>
-      <div class="settings-card">
-        <div class="settings-row"><strong>${attempts.length} 条作答记录</strong><span>存储在当前浏览器；不上传服务器。</span></div>
+      <h2>本机记录</h2>
+      <div class="settings-group">
+        <div class="settings-row"><strong>${attempts.length} 条记录</strong><span>只存在这台设备上</span></div>
         <button class="settings-action danger" type="button" data-action="clear-records" data-testid="clear-records">清除本机记录</button>
       </div>
     </section>
     <section class="settings-section">
-      <h2>离线与分享</h2>
-      <div class="settings-card">
+      <h2>分享</h2>
+      <div class="settings-group">
         ${installButton}
         <button class="settings-action" type="button" data-action="share">${ICONS.share}<span>分享这个网站</span></button>
-        <p class="settings-note">安装为 PWA 后，可在手机主屏幕像应用一样打开；首次加载后由浏览器缓存离线体验。</p>
       </div>
     </section>
     <section class="settings-section">
       <h2>在手机上打开</h2>
-      <div class="settings-card qr-card">
-        <img class="site-qr" src="./icons/site-qr.png" alt="知行检验 Web 体验版二维码" />
-        <div><strong>手机扫码打开</strong><span>也可以把链接直接发到飞书、微信或群里。</span><code>https://yeto0620.github.io/zhixing-check/</code></div>
+      <div class="settings-group">
+        <div class="qr-card">
+          <img class="site-qr" src="./icons/site-qr.png" alt="知行检验 Web 体验版二维码" />
+          <div><strong>手机扫码</strong><span>也可以把链接直接发到飞书或微信。</span><code>https://yeto0620.github.io/zhixing-check/</code></div>
+        </div>
       </div>
     </section>
     <section class="settings-section">
-      <h2>Android 完整版</h2>
-      <div class="settings-card">
-        <p class="settings-note">网页版只包含离线四学科的 8 个任务；完整 Android 版还有五学科、编程隐藏测试、实时新材料与可选模型。</p>
-        <a class="settings-action" href="${ANDROID_RELEASE_URL}" target="_blank" rel="noreferrer">${ICONS.download}<span>查看 Android Beta 下载</span></a>
+      <h2>Android 版</h2>
+      <div class="settings-group">
+        <a class="settings-action" href="${ANDROID_RELEASE_URL}" target="_blank" rel="noreferrer">${ICONS.download}<span>下载 Android Beta</span></a>
       </div>
     </section>
     <section class="settings-section">
-      <h2>边界</h2>
-      <div class="settings-card settings-about">
-        <p><strong>实时新材料、OCR/PDF、AI 增强</strong>在 Android 客户端的实时后端模式中；本网页不包含它们，也不会把“网页体验”当作完整产品。</p>
-        <p><strong>完整产品版本：</strong>知行检验 0.9.0 Beta，Android 8.0+。</p>
-        <p><strong>网页版本：</strong>${WEB_VERSION} · 2026-12-22。</p>
-        <p>团队：知行团队。没有学校、成员、指导教师或赛区信息。</p>
+      <h2>关于</h2>
+      <div class="settings-group settings-about">
+        <p>这是演示版：4 个主题、8 道离线题，不调用 AI，也不连接后端。</p>
+        <details class="details">
+          <summary>完整版和边界</summary>
+          <div class="details-body">
+            <p>完整 Android 版有五个学科、编程题、实时新材料、OCR/PDF 和本地 Qwen 模型。网页版不会替代完整产品。</p>
+            <p>版本：${WEB_VERSION} · 2026-12-23</p>
+            <p>团队：知行团队。</p>
+          </div>
+        </details>
       </div>
-    </section>
-    <p class="page-footer">看懂，不等于会用。</p>`,
+    </section>`,
   };
 }
 
@@ -1112,9 +1202,9 @@ function handleClick(event) {
   const target = event.target.closest("[data-action]");
   if (!target) return;
   const action = target.dataset.action;
-  if (action === "scroll-cases") {
+  if (action === "reveal-answer") {
     event.preventDefault();
-    document.getElementById("case-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    revealAnswer();
   } else if (action === "lock-challenge") {
     event.preventDefault();
     lockChallenge();
@@ -1189,8 +1279,8 @@ function handleInput(event) {
 
 async function shareSite() {
   const shareData = {
-    title: "知行检验 · 看懂，不等于会用",
-    text: "先在手机上做一次知识迁移检验：预测、锁定、验证、诊断、修复、复测。",
+    title: "知行检验 · 先猜再看答案",
+    text: "选一道题，先猜，再看答案。做完还能再练一题。",
     url: window.location.href.split("#")[0],
   };
   try {

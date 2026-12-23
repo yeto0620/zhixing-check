@@ -2,20 +2,20 @@
 
 import { control, economics, format, math, physics } from "./solvers.js";
 
-const INK = "#10211E";
-const MUTED = "#5C6660";
-const SAND = "#D8D2C2";
-const GRID = "#EAE3D6";
-const VERDIGRIS = "#1C5C4E";
-const CORAL = "#B4563C";
-const BLUE = "#4E7184";
+const INK = "#1D1D1F";
+const MUTED = "#6E6E73";
+const SAND = "#D1D1D6";
+const GRID = "#E5E5EA";
+const VERDIGRIS = "#007AFF";
+const CORAL = "#FF9500";
+const BLUE = "#5856D6";
 
 function chartShell(content, label, viewBox = "0 0 360 220") {
   return `<svg class="chart-svg" viewBox="${viewBox}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${content}</svg>`;
 }
 
 function axisLabel(x, y, text, anchor = "middle") {
-  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="10.5" fill="${MUTED}">${text}</text>`;
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="11.5" fill="${MUTED}">${text}</text>`;
 }
 
 export function forceDiagram(component, task, controls) {
@@ -45,32 +45,32 @@ export function forceDiagram(component, task, controls) {
   </defs>`);
   parts.push(`<line x1="42" y1="${ground}" x2="322" y2="${ground}" stroke="${INK}" stroke-width="2" />
     <line x1="42" y1="${ground + 7}" x2="322" y2="${ground + 7}" stroke="${SAND}" stroke-width="1" />`);
-  parts.push(`<rect x="${bx - bw / 2}" y="${by - bh / 2}" width="${bw}" height="${bh}" rx="9" fill="#DCE9E3" stroke="${VERDIGRIS}" stroke-width="2" />`);
+  parts.push(`<rect x="${bx - bw / 2}" y="${by - bh / 2}" width="${bw}" height="${bh}" rx="9" fill="#EAF3FF" stroke="${VERDIGRIS}" stroke-width="2" />`);
   parts.push(`<text x="${bx - 28}" y="${by + 4}" font-size="12" fill="${INK}">m=${format(truth.mass, 1)} kg</text>`);
 
   if (applied > 0.001) {
     const start = bx + bw / 2 + 4;
     parts.push(`<line x1="${start}" y1="${by}" x2="${start + appliedLen}" y2="${by}" stroke="${INK}" stroke-width="2.5" marker-end="url(#arr-dark-${uid})" />`);
-    parts.push(`<text x="${start + 6}" y="${by - 12}" font-size="11" fill="${INK}">F=${format(applied, 1)} N</text>`);
+    parts.push(`<text x="${start + 6}" y="${by - 12}" font-size="12" fill="${INK}">F=${format(applied, 1)} N</text>`);
   }
   if (Math.abs(friction) > 0.001) {
     const start = bx - bw / 2 - 4;
     parts.push(`<line x1="${start}" y1="${ground - 14}" x2="${start - frictionLen}" y2="${ground - 14}" stroke="${CORAL}" stroke-width="2.5" marker-end="url(#arr-coral-${uid})" />`);
-    parts.push(`<text x="${start - frictionLen / 2 - 2}" y="${ground - 25}" text-anchor="middle" font-size="11" fill="${CORAL}">f=${format(Math.abs(friction), 1)} N</text>`);
+    parts.push(`<text x="${start - frictionLen / 2 - 2}" y="${ground - 25}" text-anchor="middle" font-size="12" fill="${CORAL}">f=${format(Math.abs(friction), 1)} N</text>`);
   }
   if (Math.abs(net) > 0.001) {
     const start = bx;
     const direction = net > 0 ? 1 : -1;
     parts.push(`<line x1="${start}" y1="${by - bh / 2 - 18}" x2="${start + direction * netLen}" y2="${by - bh / 2 - 18}" stroke="${VERDIGRIS}" stroke-width="3" marker-end="url(#arr-green-${uid})" />`);
-    parts.push(`<text x="${start - direction * 2}" y="${by - bh / 2 - 30}" text-anchor="${direction > 0 ? "start" : "end"}" font-size="11" fill="${VERDIGRIS}">F合=${format(net, 1)} N</text>`);
+    parts.push(`<text x="${start - direction * 2}" y="${by - bh / 2 - 30}" text-anchor="${direction > 0 ? "start" : "end"}" font-size="12" fill="${VERDIGRIS}">F合=${format(net, 1)} N</text>`);
   }
   if (props.show_velocity || truth.initialVelocity > 1e-6) {
     const x1 = 70;
     parts.push(`<line x1="${x1}" y1="40" x2="${x1 + 54}" y2="40" stroke="${BLUE}" stroke-width="2" marker-end="url(#arr-blue-${uid})" />`);
-    parts.push(`<text x="${x1 - 6}" y="44" text-anchor="end" font-size="10.5" fill="${BLUE}">v</text>`);
+    parts.push(`<text x="${x1 - 6}" y="44" text-anchor="end" font-size="11.5" fill="${BLUE}">v</text>`);
   }
   if (Math.abs(net) <= 0.001) {
-    parts.push(`<text x="${bx}" y="${by - bh / 2 - 22}" text-anchor="middle" font-size="11" fill="${VERDIGRIS}">F合=0 N</text>`);
+    parts.push(`<text x="${bx}" y="${by - bh / 2 - 22}" text-anchor="middle" font-size="12" fill="${VERDIGRIS}">F合=0 N</text>`);
   }
 
   let caption;
@@ -108,7 +108,7 @@ export function motionAnimation(component, task, controls) {
   const startCenter = centerAt(0);
   const uid = `${task.task_id}-${component.id}`.replace(/[^a-zA-Z0-9_-]/g, "");
   const block = `<g data-motion-block transform="translate(${startCenter - 30}, 58)">
-      <rect width="60" height="44" rx="8" fill="#DCE9E3" stroke="${VERDIGRIS}" stroke-width="2" />
+      <rect width="60" height="44" rx="8" fill="#EAF3FF" stroke="${VERDIGRIS}" stroke-width="2" />
       <text x="30" y="27" text-anchor="middle" font-size="12" fill="${INK}">m</text>
     </g>`;
   const parts = `<line x1="46" y1="116" x2="322" y2="116" stroke="${INK}" stroke-width="2" />
@@ -168,12 +168,12 @@ export function functionPlot(component, task, controls) {
   if (truth.openLeft) {
     const x = sx(truth.xmin);
     const y = sy(((truth.a3 * truth.xmin + truth.a2) * truth.xmin + truth.a1) * truth.xmin + truth.a0);
-    parts.push(`<circle cx="${x}" cy="${y}" r="4" fill="${INK}" stroke="${INK}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#FBF8F1" />`);
+    parts.push(`<circle cx="${x}" cy="${y}" r="4" fill="${INK}" stroke="${INK}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#FFFFFF" />`);
   }
   if (truth.openRight) {
     const x = sx(truth.xmax);
     const y = sy(((truth.a3 * truth.xmax + truth.a2) * truth.xmax + truth.a1) * truth.xmax + truth.a0);
-    parts.push(`<circle cx="${x}" cy="${y}" r="4" fill="${INK}" stroke="${INK}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#FBF8F1" />`);
+    parts.push(`<circle cx="${x}" cy="${y}" r="4" fill="${INK}" stroke="${INK}" /><circle cx="${x}" cy="${y}" r="2.2" fill="#FFFFFF" />`);
   }
   parts.push(axisLabel(sx(truth.xmin), H - 12, format(truth.xmin, 2)));
   parts.push(axisLabel(sx(truth.xmax), H - 12, format(truth.xmax, 2)));
@@ -245,11 +245,11 @@ export function supplyDemandPlot(component, task, controls) {
   parts.push(`<line x1="${sx(demandFrom.q)}" y1="${sy(demandFrom.p)}" x2="${sx(demandTo.q)}" y2="${sy(demandTo.p)}" stroke="${CORAL}" stroke-width="2.6" />`);
   parts.push(`<line x1="${sx(supplyFrom.q)}" y1="${sy(supplyFrom.p)}" x2="${sx(supplyTo.q)}" y2="${sy(supplyTo.p)}" stroke="${VERDIGRIS}" stroke-width="2.6" />`);
   parts.push(`<circle cx="${sx(truth.quantity)}" cy="${sy(truth.price)}" r="5" fill="${INK}" />`);
-  parts.push(`<text x="${sx(truth.quantity) + 8}" y="${sy(truth.price) - 8}" font-size="11" fill="${INK}">均衡</text>`);
+  parts.push(`<text x="${sx(truth.quantity) + 8}" y="${sy(truth.price) - 8}" font-size="12" fill="${INK}">均衡</text>`);
   if (truth.ceiling > 0) {
     const cy = sy(truth.ceiling);
     parts.push(`<line x1="${L}" y1="${cy}" x2="${W - R}" y2="${cy}" stroke="${CORAL}" stroke-dasharray="5 4" opacity="0.8" />`);
-    parts.push(`<text x="${W - R - 4}" y="${cy - 6}" text-anchor="end" font-size="10.5" fill="${CORAL}">价格上限 ${format(truth.ceiling, 1)}</text>`);
+    parts.push(`<text x="${W - R - 4}" y="${cy - 6}" text-anchor="end" font-size="11.5" fill="${CORAL}">价格上限 ${format(truth.ceiling, 1)}</text>`);
     if (truth.binding) {
       const qsC = truth.supplyIntercept + truth.supplySlope * truth.ceiling;
       const qdC = truth.demandIntercept - truth.demandSlope * truth.ceiling;
@@ -260,7 +260,7 @@ export function supplyDemandPlot(component, task, controls) {
   parts.push(axisLabel(L - 8, H / 2, "P 价格", "middle"));
   parts.push(axisLabel(W - R, H - 24, `Pmax ${format(pMax, 1)}`, "end"));
   const chart = chartShell(parts.join(""), "供需曲线", `0 0 ${W} ${H}`);
-  return chart + `<div class="chart-caption">红线为需求，绿线为供给${truth.ceiling > 0 ? "；虚线为价格上限" : ""}。</div>`;
+  return chart + `<div class="chart-caption">橙线是需求，蓝线是供给${truth.ceiling > 0 ? "；虚线是价格上限" : ""}。</div>`;
 }
 
 export function chartForComponent(component, task, controls) {
